@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recenzie hostí – Hotel Melódia Hôr</title>
+  <meta name="description" content="Prečítajte si skúsenosti hostí hotela Melódia Hôr a podeľte sa o vlastnú recenziu." />
+  <meta property="og:title" content="Recenzie hostí – Hotel Melódia Hôr" />
+  <meta property="og:description" content="Čo hovoria hostia o pobyte v hoteli Melódia Hôr." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="reviews">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="Hotel Melódia Hôr">
+        <span class="logo__mark">MH</span>
+        <span class="logo__text"><small>Hotel</small><strong>Melódia Hôr</strong></span>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html" data-nav="home" data-i18n="nav.home">Úvod</a>
+        <a href="izby.html" data-nav="rooms" data-i18n="nav.rooms">Izby a balíčky</a>
+        <a href="restauracia.html" data-nav="restaurant" data-i18n="nav.restaurant">Reštaurácia</a>
+        <a href="wellness.html" data-nav="wellness" data-i18n="nav.wellness">Wellness</a>
+        <a href="recenzie.html" data-nav="reviews" data-i18n="nav.reviews">Recenzie</a>
+        <a href="kontakt.html" data-nav="contact" data-i18n="nav.contact">Kontakt</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- data-phone="hotel" → číslo je nastavené v súbore js/config.js -->
+        <a class="header-phone" data-phone="hotel"><i data-lucide="phone"></i><span class="js-text"></span></a>
+        <div class="lang-switch">
+          <button type="button" data-lang="sk">SK</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <a href="rezervacia.html" class="btn btn--gold btn--sm" data-i18n="nav.book">Rezervovať</a>
+        <button type="button" class="menu-toggle" data-i18n-label="nav.menu" aria-label="Menu"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu">
+    <button type="button" class="mobile-menu__close" aria-label="Zavrieť"><i data-lucide="x"></i></button>
+    <a href="index.html" data-nav="home" data-i18n="nav.home">Úvod</a>
+    <a href="izby.html" data-nav="rooms" data-i18n="nav.rooms">Izby a balíčky</a>
+    <a href="restauracia.html" data-nav="restaurant" data-i18n="nav.restaurant">Reštaurácia</a>
+    <a href="wellness.html" data-nav="wellness" data-i18n="nav.wellness">Wellness</a>
+    <a href="recenzie.html" data-nav="reviews" data-i18n="nav.reviews">Recenzie</a>
+    <a href="kontakt.html" data-nav="contact" data-i18n="nav.contact">Kontakt</a>
+    <div class="mobile-menu__row">
+      <div class="lang-switch">
+        <button type="button" data-lang="sk">SK</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <a data-phone-link="hotel"><i data-lucide="phone"></i><span data-i18n="common.call">Zavolať</span></a>
+    </div>
+    <a href="rezervacia.html" class="btn btn--gold btn--lg" data-i18n="nav.book">Rezervovať</a>
+  </div>
+
+<main>
+
+    <!-- Section Recenzie hostí -->
+    <section class="page-hero">
+      <img class="hero__bg" src="images/mountains.jpg" alt="" />
+      <div class="hero__overlay"></div>
+      <div class="container">
+        <p class="eyebrow eyebrow--rule" data-i18n="reviews.eyebrow">Skúsenosti z hôr</p>
+        <h1 data-i18n="reviews.title">Recenzie hostí</h1>
+        <p class="lead" data-i18n="reviews.lead"></p>
+        <div class="rating-hero">
+          <strong id="avg-rating">–</strong>
+          <div><span id="avg-stars"></span><small id="review-count"></small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Hodnotenia hostí -->
+    <section class="section" style="padding-block: 5rem 6rem">
+      <div class="container">
+        <div class="side-layout">
+          <div>
+            <p class="eyebrow" data-i18n="home.reviewsEyebrow">Hodnotenia hostí</p>
+            <h2 class="mt-1" data-i18n="home.reviewsTitle">Čo o nás hovoria hostia</h2>
+            <!-- Zoznam publikovaných recenzií (js/reviews.js) -->
+            <div class="grid grid-2 mt-4" id="reviews-list" style="align-content: start"><div class="spinner"></div></div>
+          </div>
+
+          <!-- Formulár spätnej väzby. Spätná väzba sa zobrazí po schválení v administrátorskej sekcii. -->
+          <aside>
+            <div class="form-dark">
+              <h2 style="font-size: 1.9rem" data-i18n="reviews.writeTitle">Napíšte nám recenziu</h2>
+              <form id="review-form" novalidate>
+                <div class="field">
+                  <span data-i18n="reviews.rating">Hodnotenie</span>
+                  <div class="star-picker" id="star-picker"></div>
+                </div>
+                <label class="field"><span data-i18n="common.name">Meno a priezvisko</span><input type="text" id="r-name" minlength="2" maxlength="80" required /></label>
+                <label class="field"><span data-i18n="reviews.body">Vaša skúsenosť</span><textarea id="r-body" rows="5" minlength="10" maxlength="1500" required></textarea></label>
+                <p class="alert alert--error" id="r-error" hidden data-i18n="common.error"></p>
+                <button type="submit" class="btn btn--gold btn--lg btn--block" id="r-submit" data-i18n="common.send">Odoslať</button>
+              </form>
+              <p class="success-inline" id="review-done" hidden><i data-lucide="circle-check"></i><span data-i18n="reviews.success"></span></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (rovnaká na všetkých stránkach) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo">
+          <span class="logo__mark">MH</span>
+          <span class="logo__text"><small>Hotel</small><strong>Melódia Hôr</strong></span>
+        </a>
+        <p class="mt-3" style="max-width: 24rem" data-i18n="footer.about">Horský hotel s reštauráciou a wellness v srdci slovenských hôr.</p>
+        <div class="socials">
+          <a data-social="whatsapp" target="_blank" rel="noreferrer" aria-label="WhatsApp"><i data-lucide="message-circle"></i></a>
+          <a data-social="facebook" target="_blank" rel="noreferrer" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+          <a data-social="instagram" target="_blank" rel="noreferrer" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+        </div>
+      </div>
+      <div>
+        <h3 data-i18n="footer.explore">Objavte</h3>
+        <ul>
+          <li><a href="izby.html" data-i18n="nav.rooms">Izby a balíčky</a></li>
+          <li><a href="restauracia.html" data-i18n="nav.restaurant">Reštaurácia</a></li>
+          <li><a href="wellness.html" data-i18n="nav.wellness">Wellness</a></li>
+          <li><a href="recenzie.html" data-i18n="nav.reviews">Recenzie</a></li>
+          <li><a href="rezervacia.html" data-i18n="nav.book">Rezervovať</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="footer.contact">Kontakt</h3>
+        <ul>
+          <li><i data-lucide="map-pin"></i><span data-address></span></li>
+          <li><i data-lucide="phone"></i><a data-phone="hotel"></a></li>
+          <li><i data-lucide="mail"></i><a data-email></a></li>
+          <li style="font-size: 0.75rem" data-i18n="rooms.checkTimes"></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© <span data-year></span> Hotel Melódia Hôr. <span data-i18n="footer.rights">Všetky práva vyhradené.</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/reviews.js"></script>
+</body>
+</html>

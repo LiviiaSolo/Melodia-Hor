@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Izby a ceny – Hotel Melódia Hôr</title>
+  <meta name="description" content="Izby Štandard, Pololuxus, Luxus a Rodinná izba s raňajkami v cene. Pozrite si ceny, balíčky pobytov a rezervujte online." />
+  <meta property="og:title" content="Izby a ceny – Hotel Melódia Hôr" />
+  <meta property="og:description" content="Útulné izby s výhľadom na hory, raňajky v cene a špeciálne balíčky pobytov." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="rooms">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="Hotel Melódia Hôr">
+        <span class="logo__mark">MH</span>
+        <span class="logo__text"><small>Hotel</small><strong>Melódia Hôr</strong></span>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html" data-nav="home" data-i18n="nav.home">Úvod</a>
+        <a href="izby.html" data-nav="rooms" data-i18n="nav.rooms">Izby a balíčky</a>
+        <a href="restauracia.html" data-nav="restaurant" data-i18n="nav.restaurant">Reštaurácia</a>
+        <a href="wellness.html" data-nav="wellness" data-i18n="nav.wellness">Wellness</a>
+        <a href="recenzie.html" data-nav="reviews" data-i18n="nav.reviews">Recenzie</a>
+        <a href="kontakt.html" data-nav="contact" data-i18n="nav.contact">Kontakt</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- data-phone="hotel" → číslo je nastavené v súbore js/config.js -->
+        <a class="header-phone" data-phone="hotel"><i data-lucide="phone"></i><span class="js-text"></span></a>
+        <div class="lang-switch">
+          <button type="button" data-lang="sk">SK</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <a href="rezervacia.html" class="btn btn--gold btn--sm" data-i18n="nav.book">Rezervovať</a>
+        <button type="button" class="menu-toggle" data-i18n-label="nav.menu" aria-label="Menu"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu">
+    <button type="button" class="mobile-menu__close" aria-label="Zavrieť"><i data-lucide="x"></i></button>
+    <a href="index.html" data-nav="home" data-i18n="nav.home">Úvod</a>
+    <a href="izby.html" data-nav="rooms" data-i18n="nav.rooms">Izby a balíčky</a>
+    <a href="restauracia.html" data-nav="restaurant" data-i18n="nav.restaurant">Reštaurácia</a>
+    <a href="wellness.html" data-nav="wellness" data-i18n="nav.wellness">Wellness</a>
+    <a href="recenzie.html" data-nav="reviews" data-i18n="nav.reviews">Recenzie</a>
+    <a href="kontakt.html" data-nav="contact" data-i18n="nav.contact">Kontakt</a>
+    <div class="mobile-menu__row">
+      <div class="lang-switch">
+        <button type="button" data-lang="sk">SK</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <a data-phone-link="hotel"><i data-lucide="phone"></i><span data-i18n="common.call">Zavolať</span></a>
+    </div>
+    <a href="rezervacia.html" class="btn btn--gold btn--lg" data-i18n="nav.book">Rezervovať</a>
+  </div>
+
+<main>
+    <!-- Section Hero Izby -->
+    <section class="page-hero">
+      <img class="hero__bg" src="images/room-superior.jpg" alt="" />
+      <div class="hero__overlay"></div>
+      <div class="container">
+        <p class="eyebrow eyebrow--rule" data-i18n="rooms.checkTimes"></p>
+        <h1 data-i18n="rooms.title">Izby a ceny</h1>
+        <p class="lead" data-i18n="rooms.lead"></p>
+      </div>
+    </section>
+
+    <!-- Section Naše izby -->
+    <!-- Zoznam izieb (načítaný z databázy prostredníctvom js/rooms.js; ceny sa spravujú v administračnom paneli -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="rooms.listEyebrow">Ubytovanie</p>
+          <h2 data-i18n="rooms.listTitle">Naše izby a apartmány</h2>
+        </div>
+        <div class="mt-4" id="rooms-list">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Cena a služby -->
+    <section class="section section--tint" style="padding-block: 5rem">
+      <div class="container">
+        <div class="grid grid-2" style="gap: 3rem">
+          <div>
+            <p class="eyebrow" data-i18n="rooms.includedEyebrow">Komfort bez príplatkov</p>
+            <h2 data-i18n="rooms.includedTitle">V cene pobytu</h2>
+            <ul class="icon-list">
+              <li><span class="icon-circle"><i data-lucide="car"></i></span><span data-i18n="rooms.inc1"></span></li>
+              <li><span class="icon-circle"><i data-lucide="dumbbell"></i></span><span data-i18n="rooms.inc2"></span></li>
+              <li><span class="icon-circle"><i data-lucide="sparkles"></i></span><span data-i18n="rooms.inc3"></span></li>
+              <li><span class="icon-circle"><i data-lucide="utensils"></i></span><span data-i18n="rooms.inc4"></span></li>
+            </ul>
+          </div>
+          <div>
+            <p class="eyebrow" data-i18n="rooms.extrasEyebrow">Služby na želanie</p>
+            <h2 data-i18n="rooms.extrasTitle">Doplnkové služby</h2>
+            <ul class="icon-list">
+              <li><span class="icon-circle"><i data-lucide="plane"></i></span><span data-i18n="rooms.ex1"></span></li>
+              <li><span class="icon-circle"><i data-lucide="bike"></i></span><span data-i18n="rooms.ex2"></span></li>
+              <li><span class="icon-circle"><i data-lucide="map"></i></span><span data-i18n="rooms.ex3"></span></li>
+              <li><span class="icon-circle"><i data-lucide="sparkles"></i></span><span data-i18n="rooms.ex4"></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Špeciálne balíčky -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="home.packagesEyebrow">Špeciálne ponuky</p>
+          <h2 data-i18n="rooms.packagesTitle">Špeciálne balíčky</h2>
+        </div>
+        <div class="grid grid-2 mt-5" id="packages-list"></div>
+      </div>
+    </section>
+
+    <!-- Section Akordeón -->
+    <!-- Často kladené otázky -->
+    <section class="section" style="padding-bottom: 6rem">
+      <div class="container container--narrow">
+        <div class="section-head section-head--center">
+          <p class="eyebrow" data-i18n="rooms.faqEyebrow">Informácie pre hostí</p>
+          <h2 data-i18n="rooms.faqTitle">Často kladené otázky</h2>
+        </div>
+        <div class="faq">
+          <details><summary data-i18n="rooms.q1"></summary><p data-i18n="rooms.a1"></p></details>
+          <details><summary data-i18n="rooms.q2"></summary><p data-i18n="rooms.a2"></p></details>
+          <details><summary data-i18n="rooms.q3"></summary><p data-i18n="rooms.a3"></p></details>
+          <details><summary data-i18n="rooms.q4"></summary><p data-i18n="rooms.a4"></p></details>
+          <details><summary data-i18n="rooms.q5"></summary><p data-i18n="rooms.a5"></p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (rovnaká na všetkých stránkach) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo">
+          <span class="logo__mark">MH</span>
+          <span class="logo__text"><small>Hotel</small><strong>Melódia Hôr</strong></span>
+        </a>
+        <p class="mt-3" style="max-width: 24rem" data-i18n="footer.about">Horský hotel s reštauráciou a wellness v srdci slovenských hôr.</p>
+        <div class="socials">
+          <a data-social="whatsapp" target="_blank" rel="noreferrer" aria-label="WhatsApp"><i data-lucide="message-circle"></i></a>
+          <a data-social="facebook" target="_blank" rel="noreferrer" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+          <a data-social="instagram" target="_blank" rel="noreferrer" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+        </div>
+      </div>
+      <div>
+        <h3 data-i18n="footer.explore">Objavte</h3>
+        <ul>
+          <li><a href="izby.html" data-i18n="nav.rooms">Izby a balíčky</a></li>
+          <li><a href="restauracia.html" data-i18n="nav.restaurant">Reštaurácia</a></li>
+          <li><a href="wellness.html" data-i18n="nav.wellness">Wellness</a></li>
+          <li><a href="recenzie.html" data-i18n="nav.reviews">Recenzie</a></li>
+          <li><a href="rezervacia.html" data-i18n="nav.book">Rezervovať</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="footer.contact">Kontakt</h3>
+        <ul>
+          <li><i data-lucide="map-pin"></i><span data-address></span></li>
+          <li><i data-lucide="phone"></i><a data-phone="hotel"></a></li>
+          <li><i data-lucide="mail"></i><a data-email></a></li>
+          <li style="font-size: 0.75rem" data-i18n="rooms.checkTimes"></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© <span data-year></span> Hotel Melódia Hôr. <span data-i18n="footer.rights">Všetky práva vyhradené.</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/rooms.js"></script>
+</body>
+</html>

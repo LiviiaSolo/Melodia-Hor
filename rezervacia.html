@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online rezervácia pobytu – Hotel Melódia Hôr</title>
+  <meta name="description" content="Vyberte si termín a izbu, okamžite uvidíte cenu. Rezervácia bez poplatkov, platba pri príchode, bezplatné storno." />
+  <meta property="og:title" content="Online rezervácia – Hotel Melódia Hôr" />
+  <meta property="og:description" content="Rezervujte si izbu priamo za najlepšiu cenu." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="booking">
+  
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="Hotel Melódia Hôr">
+        <span class="logo__mark">MH</span>
+        <span class="logo__text"><small>Hotel</small><strong>Melódia Hôr</strong></span>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html" data-nav="home" data-i18n="nav.home">Úvod</a>
+        <a href="izby.html" data-nav="rooms" data-i18n="nav.rooms">Izby a balíčky</a>
+        <a href="restauracia.html" data-nav="restaurant" data-i18n="nav.restaurant">Reštaurácia</a>
+        <a href="wellness.html" data-nav="wellness" data-i18n="nav.wellness">Wellness</a>
+        <a href="recenzie.html" data-nav="reviews" data-i18n="nav.reviews">Recenzie</a>
+        <a href="kontakt.html" data-nav="contact" data-i18n="nav.contact">Kontakt</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- data-phone="hotel" → číslo je nastavené v súbore js/config.js -->
+        <a class="header-phone" data-phone="hotel"><i data-lucide="phone"></i><span class="js-text"></span></a>
+        <div class="lang-switch">
+          <button type="button" data-lang="sk">SK</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <a href="rezervacia.html" class="btn btn--gold btn--sm" data-i18n="nav.book">Rezervovať</a>
+        <button type="button" class="menu-toggle" data-i18n-label="nav.menu" aria-label="Menu"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu">
+    <button type="button" class="mobile-menu__close" aria-label="Zavrieť"><i data-lucide="x"></i></button>
+    <a href="index.html" data-nav="home" data-i18n="nav.home">Úvod</a>
+    <a href="izby.html" data-nav="rooms" data-i18n="nav.rooms">Izby a balíčky</a>
+    <a href="restauracia.html" data-nav="restaurant" data-i18n="nav.restaurant">Reštaurácia</a>
+    <a href="wellness.html" data-nav="wellness" data-i18n="nav.wellness">Wellness</a>
+    <a href="recenzie.html" data-nav="reviews" data-i18n="nav.reviews">Recenzie</a>
+    <a href="kontakt.html" data-nav="contact" data-i18n="nav.contact">Kontakt</a>
+    <div class="mobile-menu__row">
+      <div class="lang-switch">
+        <button type="button" data-lang="sk">SK</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <a data-phone-link="hotel"><i data-lucide="phone"></i><span data-i18n="common.call">Zavolať</span></a>
+    </div>
+    <a href="rezervacia.html" class="btn btn--gold btn--lg" data-i18n="nav.book">Rezervovať</a>
+  </div>
+
+  <main>
+    <!-- Section Rezervácia pobytu -->
+    <section class="page-hero">
+      <img class="hero__bg" src="images/room-deluxe.jpg" alt="" />
+      <div class="hero__overlay"></div>
+      <div class="container">
+        <p class="eyebrow eyebrow--rule" data-i18n="book.eyebrow">Váš pobyt v pokoji</p>
+        <h1 id="hero-title" data-i18n="book.title">Rezervácia pobytu</h1>
+        <p class="lead" id="hero-lead" data-i18n="book.lead"></p>
+      </div>
+    </section>
+
+    <!-- Rezervačný formulár (všetka logika — js/booking.js) -->
+    <form class="container booking-layout" id="booking-form" novalidate>
+      <div class="booking-steps">
+
+        <fieldset>
+          <legend><span class="step-number">1</span><span data-i18n="book.step1">Termín a počet hostí</span></legend>
+          <div class="form-grid form-grid--3">
+            <label class="field"><span><i data-lucide="calendar-days"></i><span data-i18n="common.checkIn">Príchod</span></span><input type="text" id="check-in" name="checkIn" placeholder="Vyberte dátum" readonly required /></label>
+            <label class="field"><span><i data-lucide="calendar-days"></i><span data-i18n="common.checkOut">Odchod</span></span><input type="text" id="check-out" name="checkOut" placeholder="Vyberte dátum" readonly required /></label>
+            <label class="field">
+              <span><i data-lucide="users"></i><span data-i18n="common.guests">Hostia</span></span>
+              <div class="booking-guests" data-guests-dropdown>
+                <select id="guests" aria-hidden="true" tabindex="-1" style="display: none;"></select>
+                <button type="button" class="booking-guests__trigger" aria-expanded="false">
+                  <span data-guests-value>2</span>
+                  <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="booking-guests__panel" role="listbox" data-guests-panel></div>
+              </div>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step-number">2</span><span data-i18n="book.step2">Vyberte izbu</span></legend>
+          <div class="room-options" id="room-options"><div class="spinner"></div></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step-number">3</span><span data-i18n="book.step3">Vaše údaje</span></legend>
+          <div class="form-grid">
+            <label class="field"><span data-i18n="common.name">Meno a priezvisko</span><input type="text" id="name" autocomplete="name" maxlength="120" required /></label>
+            <label class="field"><span data-i18n="common.phone">Telefón</span><input type="tel" id="phone" autocomplete="tel" maxlength="40" required /></label>
+            <label class="field field--wide"><span data-i18n="common.email">E-mail</span><input type="email" id="email" autocomplete="email" maxlength="200" required /></label>
+            <label class="field field--wide"><span><span data-i18n="common.note">Poznámka</span>&nbsp;(<span data-i18n="common.optional">nepovinné</span>)</span><textarea id="note" rows="3" maxlength="1000"></textarea></label>
+          </div>
+          <label class="checkbox"><input type="checkbox" id="consent" /><span data-i18n="book.consent"></span></label>
+        </fieldset>
+      </div>
+
+      <!-- Zhrnutie Vyberte si izbu -->
+      <aside class="summary">
+        <img id="sum-photo" src="images/room-standard.jpg" alt="" hidden />
+        <div class="summary__body">
+          <p class="eyebrow" data-i18n="book.summary">Zhrnutie</p>
+          <h2 id="sum-room"></h2>
+          <p class="summary__pkg" id="sum-pkg" hidden></p>
+          <div class="summary__rows">
+            <div class="row"><span data-i18n="common.checkIn">Príchod</span><span id="sum-in"></span></div>
+            <div class="row"><span data-i18n="common.checkOut">Odchod</span><span id="sum-out"></span></div>
+            <div class="row"><span data-i18n="common.guests">Hostia</span><span id="sum-guests"></span></div>
+            <div class="row" id="sum-calc-row" hidden><span id="sum-calc"></span><span id="sum-subtotal"></span></div>
+          </div>
+          <div class="summary__total"><span data-i18n="book.total">Spolu</span><strong id="sum-total">0 €</strong></div>
+          <p class="alert alert--error" id="stay-issue" hidden></p>
+          <p class="alert alert--error" id="booking-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn--gold btn--lg btn--block" id="booking-submit" data-i18n="book.submit">Odoslať rezerváciu</button>
+          <ul class="summary__notes">
+            <li><i data-lucide="shield-check"></i><span data-i18n="book.payNote"></span></li>
+            <li><i data-lucide="shield-check"></i><span data-i18n="book.freeCancel"></span></li>
+          </ul>
+        </div>
+      </aside>
+    </form>
+
+    <!-- „Ďakujeme“ – zobrazí sa po úspešnej rezervácii -->
+    <section class="booking-done" id="booking-done" hidden>
+      <i data-lucide="circle-check"></i>
+      <p id="done-text"></p>
+      <div class="card">
+        <div class="row"><span data-i18n="admin.room">Izba</span><span id="done-room"></span></div>
+        <div class="row"><span data-i18n="admin.stay">Pobyt</span><span id="done-stay"></span></div>
+        <div class="row"><span data-i18n="common.nights">nocí</span><span id="done-nights"></span></div>
+        <div class="total"><span data-i18n="book.total">Spolu</span><span id="done-total"></span></div>
+      </div>
+      <div class="btn-row">
+        <a href="rezervacia.html" class="btn btn--outline" data-i18n="book.again">Nová rezervácia</a>
+        <a href="index.html" class="btn btn--gold" data-i18n="nav.home">Úvod</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (rovnaká na všetkých stránkach) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo">
+          <span class="logo__mark">MH</span>
+          <span class="logo__text"><small>Hotel</small><strong>Melódia Hôr</strong></span>
+        </a>
+        <p class="mt-3" style="max-width: 24rem" data-i18n="footer.about">Horský hotel s reštauráciou a wellness v srdci slovenských hôr.</p>
+        <div class="socials">
+          <a data-social="whatsapp" target="_blank" rel="noreferrer" aria-label="WhatsApp"><i data-lucide="message-circle"></i></a>
+          <a data-social="facebook" target="_blank" rel="noreferrer" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+          <a data-social="instagram" target="_blank" rel="noreferrer" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+        </div>
+      </div>
+      <div>
+        <h3 data-i18n="footer.explore">Objavte</h3>
+        <ul>
+          <li><a href="izby.html" data-i18n="nav.rooms">Izby a balíčky</a></li>
+          <li><a href="restauracia.html" data-i18n="nav.restaurant">Reštaurácia</a></li>
+          <li><a href="wellness.html" data-i18n="nav.wellness">Wellness</a></li>
+          <li><a href="recenzie.html" data-i18n="nav.reviews">Recenzie</a></li>
+          <li><a href="rezervacia.html" data-i18n="nav.book">Rezervovať</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="footer.contact">Kontakt</h3>
+        <ul>
+          <li><i data-lucide="map-pin"></i><span data-address></span></li>
+          <li><i data-lucide="phone"></i><a data-phone="hotel"></a></li>
+          <li><i data-lucide="mail"></i><a data-email></a></li>
+          <li style="font-size: 0.75rem" data-i18n="rooms.checkTimes"></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© <span data-year></span> Hotel Melódia Hôr. <span data-i18n="footer.rights">Všetky práva vyhradené.</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/sk.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

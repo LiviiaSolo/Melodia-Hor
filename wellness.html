@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wellness & SPA – Hotel Melódia Hôr</title>
+  <meta name="description" content="Vnútorný bazén s výhľadom na les, fínska sauna, parný kúpeľ a masáže. Wellness pobyt v horách pri Banskej Bystrici." />
+  <meta property="og:title" content="Wellness & SPA – Hotel Melódia Hôr" />
+  <meta property="og:description" content="Bazén, sauna a masáže s výhľadom na hory." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="wellness">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="Hotel Melódia Hôr">
+        <span class="logo__mark">MH</span>
+        <span class="logo__text"><small>Hotel</small><strong>Melódia Hôr</strong></span>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html" data-nav="home" data-i18n="nav.home">Úvod</a>
+        <a href="izby.html" data-nav="rooms" data-i18n="nav.rooms">Izby a balíčky</a>
+        <a href="restauracia.html" data-nav="restaurant" data-i18n="nav.restaurant">Reštaurácia</a>
+        <a href="wellness.html" data-nav="wellness" data-i18n="nav.wellness">Wellness</a>
+        <a href="recenzie.html" data-nav="reviews" data-i18n="nav.reviews">Recenzie</a>
+        <a href="kontakt.html" data-nav="contact" data-i18n="nav.contact">Kontakt</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- data-phone="hotel" → číslo je nastavené v súbore js/config.js -->
+        <a class="header-phone" data-phone="hotel"><i data-lucide="phone"></i><span class="js-text"></span></a>
+        <div class="lang-switch">
+          <button type="button" data-lang="sk">SK</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <a href="rezervacia.html" class="btn btn--gold btn--sm" data-i18n="nav.book">Rezervovať</a>
+        <button type="button" class="menu-toggle" data-i18n-label="nav.menu" aria-label="Menu"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu">
+    <button type="button" class="mobile-menu__close" aria-label="Zavrieť"><i data-lucide="x"></i></button>
+    <a href="index.html" data-nav="home" data-i18n="nav.home">Úvod</a>
+    <a href="izby.html" data-nav="rooms" data-i18n="nav.rooms">Izby a balíčky</a>
+    <a href="restauracia.html" data-nav="restaurant" data-i18n="nav.restaurant">Reštaurácia</a>
+    <a href="wellness.html" data-nav="wellness" data-i18n="nav.wellness">Wellness</a>
+    <a href="recenzie.html" data-nav="reviews" data-i18n="nav.reviews">Recenzie</a>
+    <a href="kontakt.html" data-nav="contact" data-i18n="nav.contact">Kontakt</a>
+    <div class="mobile-menu__row">
+      <div class="lang-switch">
+        <button type="button" data-lang="sk">SK</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <a data-phone-link="hotel"><i data-lucide="phone"></i><span data-i18n="common.call">Zavolať</span></a>
+    </div>
+    <a href="rezervacia.html" class="btn btn--gold btn--lg" data-i18n="nav.book">Rezervovať</a>
+  </div>
+
+<main>
+    <!-- Section Hero Wellness -->
+    <section class="page-hero">
+      <img class="hero__bg" src="images/spa-pool.jpg" alt="" />
+      <div class="hero__overlay"></div>
+      <div class="container">
+        <p class="eyebrow eyebrow--rule" data-i18n="spa.hours"></p>
+        <h1 data-i18n="spa.title">Wellness &amp; SPA</h1>
+        <p class="lead" data-i18n="spa.lead"></p>
+      </div>
+    </section>
+
+    <!-- Section Služby SPA -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="spa.zoneEyebrow">Služby SPA</p>
+          <h2 class="mt-1" data-i18n="spa.zoneTitle">Svet ticha a pokoja</h2>
+        </div>
+        <div class="grid grid-4 mt-4">
+          <div class="card feature-card"><span class="icon-circle"><i data-lucide="waves"></i></span><h3 data-i18n="spa.f1"></h3><p data-i18n="spa.f1t"></p></div>
+          <div class="card feature-card"><span class="icon-circle"><i data-lucide="flame"></i></span><h3 data-i18n="spa.f2"></h3><p data-i18n="spa.f2t"></p></div>
+          <div class="card feature-card"><span class="icon-circle"><i data-lucide="droplets"></i></span><h3 data-i18n="spa.f3"></h3><p data-i18n="spa.f3t"></p></div>
+          <div class="card feature-card"><span class="icon-circle"><i data-lucide="hand"></i></span><h3 data-i18n="spa.f4"></h3><p data-i18n="spa.f4t"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Oddych a regenerácia -->
+    <section class="section" style="padding-top: 0; padding-bottom: 6rem">
+      <div class="container">
+        <div class="split">
+          <div class="wellness-media">
+            <img src="images/spa-sauna.jpg" alt="" loading="lazy" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow)" />
+          </div>
+          <div>
+            <p class="eyebrow" data-i18n="spa.eyebrow">Oddych a regenerácia</p>
+            <h2 data-i18n="home.expSpa">Wellness pod hviezdami</h2>
+            <p class="muted mt-2" data-i18n="spa.included"></p>
+            <p class="info-row" style="margin-top: 1.5rem"><span><i data-lucide="clock"></i><span data-i18n="spa.hours"></span></span></p>
+            <div class="btn-row">
+              <a class="btn btn--gold btn--lg" data-phone-link="spa"><i data-lucide="phone"></i><span data-i18n="spa.cta">Objednať procedúru</span></a>
+              <a href="rezervacia.html?pkg=wellness" class="btn btn--outline btn--lg" data-i18n="home.packagesTitle">Balíčky pobytov</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (rovnaká na všetkých stránkach) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo">
+          <span class="logo__mark">MH</span>
+          <span class="logo__text"><small>Hotel</small><strong>Melódia Hôr</strong></span>
+        </a>
+        <p class="mt-3" style="max-width: 24rem" data-i18n="footer.about">Horský hotel s reštauráciou a wellness v srdci slovenských hôr.</p>
+        <div class="socials">
+          <a data-social="whatsapp" target="_blank" rel="noreferrer" aria-label="WhatsApp"><i data-lucide="message-circle"></i></a>
+          <a data-social="facebook" target="_blank" rel="noreferrer" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+          <a data-social="instagram" target="_blank" rel="noreferrer" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+        </div>
+      </div>
+      <div>
+        <h3 data-i18n="footer.explore">Objavte</h3>
+        <ul>
+          <li><a href="izby.html" data-i18n="nav.rooms">Izby a balíčky</a></li>
+          <li><a href="restauracia.html" data-i18n="nav.restaurant">Reštaurácia</a></li>
+          <li><a href="wellness.html" data-i18n="nav.wellness">Wellness</a></li>
+          <li><a href="recenzie.html" data-i18n="nav.reviews">Recenzie</a></li>
+          <li><a href="rezervacia.html" data-i18n="nav.book">Rezervovať</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="footer.contact">Kontakt</h3>
+        <ul>
+          <li><i data-lucide="map-pin"></i><span data-address></span></li>
+          <li><i data-lucide="phone"></i><a data-phone="hotel"></a></li>
+          <li><i data-lucide="mail"></i><a data-email></a></li>
+          <li style="font-size: 0.75rem" data-i18n="rooms.checkTimes"></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© <span data-year></span> Hotel Melódia Hôr. <span data-i18n="footer.rights">Všetky práva vyhradené.</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/common.js"></script>
+</body>
+</html>

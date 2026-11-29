@@ -1,0 +1,3516 @@
+/* ==========================================================================
+   styles.css – Hotel Melódia Hôr
+   Obsah:
+   1. Farby, premenné, písma
+   2. Základné štýly (telo, nadpisy, odkazy)
+   3. Mriežka a kontajnery
+   4. Tlačidlá
+   5. Hlavička (menu) a mobilné menu
+   6. Sekcia Hero
+   7. Vyhľadávanie termínov na úvodnej stránke
+   8. Karty: izby, balíčky, zážitky, recenzie, výhody
+   9. Formuláre
+   10. Stránka „Izby“
+   11. Stránka „Rezervácia“
+   12. Stránka „Reštaurácia“ (menu)
+   13. Stránky „Recenzie“ a „Kontakt“
+   14. Pätička (Footer)
+   15. Vyhradené pre neskoršie rozšírenia
+   16. Odznaky, stavy a oznámenia
+   17. Responzivita (tablety a telefóny) a animácie
+   ========================================================================== */
+
+/* ---------- 1. Farby, premenné, písma ---------- */
+:root {
+  /* Hlavné farby */
+  --bg: #faf6ee; /* pozadie stránky – slonovinová kosť */
+  --text: #12241a; /* hlavný text – tmavozelená */
+  --card: #fefbf6; /* pozadie kariet a formulárov */
+  --primary: #163e2d; /* lesná zelená (tlačidlá, akcenty) */
+  --primary-text: #faf5ea; /* text na zelenom tlačidle */
+  --secondary: #eee7d9; /* svetlobéžové pozadie sekcií */
+  --muted-text: #526259; /* sivastozelený vedľajší text */
+  --border: #dcd3c2; /* oddeľovače a okraje */
+  --input: #d5cdbc; /* okraje formulárových polí */
+  --gold: #cfa354; /* zlatá – hlavný akcent */
+  --gold-text: #091a11; /* text na zlatom tlačidle */
+  --forest: #091d15; /* najtmavšia zelená (hlavička, pätička) */
+  --forest-text: #f5eee0; /* text na tmavozelenej */
+  --forest-muted: #abb19c; /* tlmený text na tmavozelenej */
+  --success: #33854a; /* „Potvrdená“, „Voľné“ */
+  --warning: #d58d25; /* „Čaká“ */
+  --danger: #cc2827; /* chyby, „Obsadené“ */
+
+  /* Písma (načítané z Google Fonts v <head> každej stránky) */
+  --font-display: "Cormorant Garamond", "Times New Roman", serif; /* Nadpisy */
+  --font-sans: "Manrope", system-ui, sans-serif; /* Bežný text */
+
+  /* Rozmery a tieňovanie */
+  --radius: 0.75rem; /* zaoblenie rohov kariet */
+  --container: 120rem; /* maximálna šírka obsahu (1920 px) */
+  --shadow: 0 20px 50px -25px rgba(9, 29, 21, 0.35);
+  --hero-overlay: linear-gradient(
+    180deg,
+    rgba(1, 15, 8, 0.55) 0%,
+    rgba(1, 15, 8, 0.15) 40%,
+    rgba(0, 11, 5, 0.85) 100%
+  );
+}
+
+/* ---------- 2. Základné štýly ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: clamp(3rem, 7vw, 4.5rem);
+}
+
+h2 {
+  font-size: clamp(2.2rem, 4.5vw, 3rem);
+}
+
+h3 {
+  font-size: 1.9rem;
+}
+
+p {
+  margin: 0;
+}
+
+/* Krátky horný popisek nad nadpisom */
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.eyebrow--rule::before {
+  content: "";
+  display: inline-block;
+  width: 2.5rem;
+  height: 1px;
+  margin-right: 0.85rem;
+  vertical-align: middle;
+  background: var(--gold);
+}
+
+.muted {
+  color: var(--muted-text);
+}
+
+.lead {
+  font-size: 1.125rem;
+  color: var(--muted-text);
+}
+
+.price-big {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+}
+
+/* Ikony Lucide */
+svg.lucide {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+}
+
+/* ---------- 3. Mriežka a kontajnery ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 2.8rem;
+}
+
+.container--narrow {
+  max-width: 48rem;
+}
+
+.container--mid {
+  max-width: 64rem;
+}
+
+.section {
+  padding: 6rem 0;
+}
+
+.section--tint {
+  background: rgba(238, 231, 217, 0.6);
+}
+
+.section--dark {
+  background: var(--forest);
+  color: var(--forest-text);
+}
+
+.section--dark .muted {
+  color: var(--forest-muted);
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.section-head {
+  max-width: 42rem;
+}
+
+.section-head h2 {
+  margin-top: 0.75rem;
+}
+
+.section-head p {
+  margin-top: 1rem;
+  color: var(--muted-text);
+}
+
+.section-head--center {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-4 { margin-top: 2.5rem; }
+.mt-5 { margin-top: 3.5rem; }
+
+/* ---------- 4. Tlačidlá ----------
+   Varianty: btn--gold, btn--primary, btn--outline, btn--light, btn--ghost
+   Veľkosti: btn--sm, btn--lg, btn--block */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    opacity 0.2s;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn--sm {
+  height: 2.1rem;
+  padding: 0 0.8rem;
+  font-size: 0.82rem;
+}
+
+.btn--lg {
+  height: 3rem;
+  padding: 0 1.6rem;
+  font-size: 0.95rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--gold {
+  background: var(--gold);
+  color: var(--gold-text);
+}
+
+.btn--gold:hover {
+  background: #dbb46b;
+}
+
+.btn--primary {
+  background: var(--primary);
+  color: var(--primary-text);
+}
+
+.btn--primary:hover {
+  background: #1d4d38;
+}
+
+.btn--outline {
+  border-color: var(--input);
+  background: var(--card);
+  color: var(--text);
+}
+
+.btn--outline:hover {
+  border-color: var(--gold);
+}
+
+.btn--light {
+  border-color: rgba(245, 238, 224, 0.45);
+  color: var(--forest-text);
+  background: transparent;
+}
+
+.btn--light:hover {
+  background: rgba(245, 238, 224, 0.1);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--muted-text);
+}
+
+.btn--ghost:hover {
+  background: var(--secondary);
+  color: var(--danger);
+}
+
+.link {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.link:hover {
+  color: var(--gold);
+}
+
+/* ---------- 5. Hlavička a mobilné menu ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  color: var(--forest-text);
+}
+
+.site-header.is-solid {
+  background: rgba(9, 29, 21, 0.95);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 5rem;
+}
+
+.site-header.is-solid .container {
+  height: 4rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo__mark {
+  display: grid;
+  place-items: center;
+  font-family: "Cinzel Decorative", Georgia, serif;
+  font-weight: 600;
+  width: 3.6rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border: 1px solid #ac8b4d;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: #e0ad4e;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.site-header .logo:hover .logo__mark,
+.site-footer .logo:hover .logo__mark {
+  border-color: #ffefd3b3;
+}
+
+.site-header .logo:hover .logo__text strong,
+.site-footer .logo:hover .logo__text strong {
+  color: #e0ad4e;
+}
+
+.logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo__text small {
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.logo__text strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease;
+}
+
+.nav {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.nav a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  opacity: 0.85;
+  transition:
+    color 0.2s,
+    opacity 0.2s;
+}
+
+.nav a:hover,
+.nav a.is-active {
+  color: var(--gold);
+  opacity: 1;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-phone {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+
+.header-phone:hover {
+  color: var(--gold);
+}
+
+.lang-switch {
+  display: flex;
+  border: 1px solid rgba(245, 238, 224, 0.3);
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.lang-switch button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+.lang-switch button.is-active {
+  background: var(--gold);
+  color: var(--gold-text);
+  opacity: 1;
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0.5rem;
+}
+
+.menu-toggle svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+/* Mobilné menu */
+.mobile-menu {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 60;
+  width: min(22rem, 85vw);
+  padding: 5rem 1.5rem 2rem;
+  background: var(--forest);
+  color: var(--forest-text);
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mobile-menu.is-open {
+  transform: none;
+  box-shadow: -20px 0 50px rgba(0, 0, 0, 0.4);
+}
+
+.mobile-menu a:not(.btn) {
+  padding: 0.6rem 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}
+
+.mobile-menu a.is-active {
+  color: var(--gold);
+}
+
+.mobile-menu__close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 0.5rem;
+}
+
+.mobile-menu__close svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.mobile-menu__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1.5rem 0.75rem;
+}
+
+.mobile-menu__row a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans) !important;
+  font-size: 0.9rem !important;
+}
+
+/* ---------- 6. Sekcia Hero ---------- */
+.hero,
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: 58vh;
+  overflow: hidden;
+  background: var(--forest);
+  color: var(--forest-text);
+}
+
+.page-hero .hero__overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(9, 29, 21, 0.78) 0%,
+    rgba(9, 29, 21, 0.56) 52%,
+    rgba(9, 29, 21, 0.25) 100%
+  );
+}
+
+.page-hero .eyebrow {
+  color: var(--gold, #cfa354);
+  text-shadow: 0 1px 10px rgba(9, 29, 21, 0.75);
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hero-overlay);
+}
+
+.hero .container,
+.page-hero .container {
+  width: 100%;
+  padding-top: 6.5rem;
+  padding-bottom: 2.75rem;
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 21rem);
+  align-items: end;
+  gap: 2rem;
+}
+
+.hero__content {
+  align-self: center;
+  padding-bottom: 0.6rem;
+}
+
+.hero h1 {
+  margin-top: 0.9rem;
+  font-size: clamp(3.25rem, 6.5vw, 5.25rem);
+  line-height: 0.96;
+}
+
+.page-hero h1 {
+  margin-top: 1rem;
+  max-width: 48rem;
+}
+
+.hero__tagline {
+  margin-top: 0.9rem;
+  max-width: 34rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  opacity: 0.92;
+}
+
+.page-hero .lead {
+  margin-top: 1.25rem;
+  max-width: 36rem;
+  color: rgba(245, 238, 224, 0.85);
+}
+
+/* ---------- 7. Vyhľadávanie termínov na úvodnej stránke ---------- */
+.staybar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 100%;
+  max-width: 21rem;
+  min-width: 0;
+  justify-self: end;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid rgba(207, 163, 84, 0.4);
+  border-radius: var(--radius);
+  background: rgba(9, 29, 21, 0.65);
+  color: var(--forest-text);
+  box-shadow: var(--shadow);
+}
+
+.staybar__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.staybar__guests {
+  grid-column: 1 / -1;
+}
+
+.staybar label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid rgba(245, 238, 224, 0.16);
+  border-radius: 0.5rem;
+  background: rgba(9, 29, 21, 0.35);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.staybar label > span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.staybar label input,
+.staybar label select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--forest-text);
+  outline: none;
+  padding: 0;
+  color-scheme: dark;
+}
+
+.staybar label input {
+  padding-right: 1.5rem;
+  cursor: pointer;
+}
+
+.staybar label input.flatpickr-input[type="text"] {
+  color-scheme: normal;
+}
+
+.staybar label input.flatpickr-input[type="text"]::placeholder {
+  color: rgba(245, 238, 224, 0.5);
+  font-weight: 400;
+}
+
+.staybar label svg,
+.staybar label .lucide {
+  width: 1rem;
+  height: 1rem;
+  min-width: 1rem;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.staybar label:has(input)::after {
+  content: "";
+  position: absolute;
+  right: 0.7rem;
+  top: 50%;
+  transform: translateY(0.15rem);
+  width: 1.05rem;
+  height: 1.05rem;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.05rem 1.05rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfa354' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
+
+.staybar label select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 1.5rem;
+  background-repeat: no-repeat;
+  background-position: right 0.1rem center;
+  background-size: 1.05rem 1.05rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfa354' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  cursor: pointer;
+}
+
+.staybar__dropdown {
+  position: relative;
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.staybar__trigger {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.55rem 2rem 0.55rem 0.7rem;
+  border: 1px solid rgba(245, 238, 224, 0.16);
+  border-radius: 0.5rem;
+  background: rgba(9, 29, 21, 0.45);
+  color: var(--forest-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+  background-repeat: no-repeat;
+  background-position: right 0.7rem bottom 0.6rem;
+  background-size: 1.05rem 1.05rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfa354' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
+
+.staybar__dropdown.is-open .staybar__trigger,
+.staybar__trigger:hover {
+  border-color: rgba(207, 163, 84, 0.55);
+  background-color: rgba(9, 29, 21, 0.72);
+}
+
+.staybar__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.staybar__label svg,
+.staybar__label .lucide {
+  width: 1rem;
+  height: 1rem;
+  min-width: 1rem;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.staybar__value {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--forest-text);
+  line-height: 1.2;
+}
+
+.staybar__menu {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 0.35rem);
+  z-index: 30;
+  margin: 0;
+  padding: 0.3rem;
+  list-style: none;
+  border: 1px solid rgba(207, 163, 84, 0.45);
+  border-radius: 0.5rem;
+  background: rgba(9, 29, 21, 0.96);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.staybar__dropdown.is-open .staybar__menu {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.staybar__menu button {
+  width: 100%;
+  padding: 0.4rem 0.25rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--forest-text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.staybar__menu button:hover,
+.staybar__menu button:focus-visible {
+  background: rgba(207, 163, 84, 0.18);
+  border-color: rgba(207, 163, 84, 0.4);
+  color: var(--gold);
+  outline: none;
+}
+
+.staybar__menu button[aria-selected="true"] {
+  background: var(--gold);
+  color: #091d15;
+  font-weight: 600;
+}
+
+.staybar__native-select {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+
+/* ===== Custom Calendar (Flatpickr) ===== */
+.flatpickr-calendar {
+  box-sizing: border-box;
+  width: auto;
+  min-width: calc(307.875px + 1rem);
+  background: rgba(9, 29, 21, 0.97);
+  border: 1px solid rgba(207, 163, 84, 0.45);
+  border-radius: var(--radius, 0.75rem);
+  box-shadow: var(--shadow);
+  font-family: inherit;
+  color: var(--forest-text);
+  padding: 0.5rem;
+  backdrop-filter: blur(10px);
+}
+
+.flatpickr-calendar *,
+.flatpickr-calendar *::before,
+.flatpickr-calendar *::after {
+  box-sizing: border-box;
+}
+
+.flatpickr-rContainer,
+.flatpickr-days,
+.dayContainer {
+  width: 307.875px !important;
+  min-width: 307.875px !important;
+  max-width: 307.875px !important;
+  margin: 0 auto;
+}
+
+.flatpickr-weekdays {
+  width: 307.875px !important;
+  margin: 0 auto;
+}
+
+.flatpickr-calendar.arrowTop::before,
+.flatpickr-calendar.arrowTop::after,
+.flatpickr-calendar.arrowBottom::before,
+.flatpickr-calendar.arrowBottom::after {
+  display: none;
+}
+
+.flatpickr-months .flatpickr-month,
+.flatpickr-current-month .flatpickr-monthDropdown-months,
+.flatpickr-current-month input.cur-year {
+  color: var(--forest-text);
+  fill: var(--forest-text);
+  font-weight: 600;
+}
+
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold, #cfa354);
+  fill: var(--gold, #cfa354);
+  opacity: 0.9;
+  border-radius: 0.375rem;
+}
+
+.flatpickr-months .flatpickr-prev-month:hover,
+.flatpickr-months .flatpickr-next-month:hover {
+  opacity: 1;
+  background: rgba(207, 163, 84, 0.16);
+  color: var(--gold, #cfa354);
+  fill: var(--gold, #cfa354);
+}
+
+.flatpickr-months .flatpickr-prev-month svg,
+.flatpickr-months .flatpickr-next-month svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+span.flatpickr-weekday {
+  color: rgba(207, 163, 84, 0.85);
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.flatpickr-day {
+  max-width: 43.96px;
+  flex-basis: 14.2857%;
+  color: var(--forest-text);
+  border-radius: 0.375rem;
+  font-weight: 500;
+}
+
+.flatpickr-day:hover,
+.flatpickr-day:focus {
+  background: rgba(207, 163, 84, 0.18);
+  border-color: rgba(207, 163, 84, 0.4);
+  color: var(--forest-text);
+}
+
+.flatpickr-day.today {
+  border-color: var(--gold, #cfa354);
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange,
+.flatpickr-day.selected:hover,
+.flatpickr-day.startRange:hover,
+.flatpickr-day.endRange:hover {
+  background: var(--gold, #cfa354);
+  border-color: var(--gold, #cfa354);
+  color: #091d15;
+  font-weight: 600;
+}
+
+.flatpickr-day.inRange {
+  background: rgba(207, 163, 84, 0.16);
+  border-color: transparent;
+  box-shadow:
+    -5px 0 0 rgba(207, 163, 84, 0.16),
+    5px 0 0 rgba(207, 163, 84, 0.16);
+}
+
+.flatpickr-day.flatpickr-disabled,
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+  color: rgba(245, 238, 224, 0.28);
+}
+
+/* ---------- 8. Cards ---------- */
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 1.75rem;
+}
+
+/* 8.1 Home */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.intro-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.intro-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 644 / 699;
+  height: auto;
+  object-fit: cover;
+}
+
+.rating-badge {
+  position: absolute;
+  top: clamp(0.75rem, 2.2vw, 1.35rem);
+  right: clamp(0.75rem, 2.2vw, 1.35rem);
+  left: auto;
+  bottom: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.1rem, 0.4vw, 0.2rem);
+  padding: clamp(0.55rem, 1.6vw, 0.95rem) clamp(0.75rem, 2vw, 1.2rem);
+  border-radius: calc(var(--radius) * 0.85);
+  background: rgba(9, 29, 21, 0.92);
+  border: 1px solid rgba(207, 163, 84, 0.45);
+  color: var(--forest-text);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.intro-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 644 / 699;
+  height: auto;
+  object-fit: cover;
+}
+
+.rating-badge #avg-rating {
+  min-height: 1.8rem;
+}
+
+.rating-badge #avg-stars {
+  font-size: clamp(0.7rem, 1.4vw, 0.85rem);
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.rating-badge #avg-rating {
+  font-size: clamp(1.2rem, 2.8vw, 1.65rem);
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.1;
+}
+
+.rating-badge small {
+  font-size: clamp(0.68rem, 1.3vw, 0.78rem);
+  color: rgba(245, 238, 224, 0.85);
+  line-height: 1.2;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 15rem));
+  gap: 1.5rem 2.5rem;
+  margin-top: 2.25rem;
+}
+
+.stat {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.stat svg,
+.stat .lucide {
+  width: 1.35rem;
+  height: 1.35rem;
+  min-width: 1.35rem;
+  margin-top: 0.35rem;
+  color: var(--gold);
+}
+
+.stat dt {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.stat dd {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted-text);
+}
+
+/* 8.2 Room Card */
+.room-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: transform 0.3s;
+}
+
+.room-card:hover {
+  transform: translateY(-4px);
+}
+
+.room-card__photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.room-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s;
+}
+
+.room-card:hover .room-card__photo img {
+  transform: scale(1.05);
+}
+
+.room-card__price {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(9, 29, 21, 0.85);
+  color: var(--forest-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.room-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.room-card__body p {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.room-card__meta {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  font-size: 0.75rem;
+  color: var(--muted-text);
+}
+
+.room-card__meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.room-card__meta svg {
+  color: var(--gold);
+}
+
+.btn--forest {
+  background: rgba(9, 29, 21, 0.9);
+  color: var(--gold);
+  border: 1px solid rgba(207, 163, 84, 0.45);
+  box-shadow: var(--shadow);
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.btn--forest:hover {
+  background: #0f2c20eb;
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.btn--forest svg,
+.btn--forest .lucide {
+  color: var(--gold);
+}
+
+/* 8.3 Card (photo spanning the entire block) */
+.exp-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius);
+  color: var(--forest-text);
+}
+
+.exp-card img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s;
+}
+
+.exp-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hero-overlay);
+}
+
+.exp-card:hover img {
+  transform: scale(1.05);
+}
+
+.exp-card__body {
+  padding: 1.75rem;
+}
+
+.exp-card__body p {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+
+.exp-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--gold);
+}
+
+/* 8.4 Package card (on a dark background) */
+.package-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(245, 238, 224, 0.1);
+  border-radius: var(--radius);
+  background: rgba(245, 238, 224, 0.05);
+}
+
+.package-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.package-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.package-card__body h3 {
+  font-size: 1.6rem;
+}
+
+.package-card__body p {
+  flex: 1;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--forest-muted);
+}
+
+.package-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.package-card__foot .price {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--gold);
+}
+
+.package-card__foot a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 8.5 Feedback Card */
+.review-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.review-card blockquote {
+  flex: 1;
+  margin: 1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.review-card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.review-card figcaption img {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.review-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--muted-text);
+}
+
+/* 8.6 Little Stars */
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--gold);
+}
+
+.stars svg {
+  width: 1rem;
+  height: 1rem;
+  opacity: 0.3;
+}
+
+.stars svg.is-on {
+  opacity: 1;
+  fill: currentColor;
+}
+
+/* 8.7 Wellness, «V cene pobytu» */
+.feature-card p {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted-text);
+}
+
+.feature-card h3 {
+  margin-top: 1.25rem;
+}
+
+.icon-circle {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: rgba(207, 163, 84, 0.15);
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.icon-circle svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.icon-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.icon-list li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 0.6rem;
+  background: var(--card);
+}
+
+.icon-list li > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.icon-list .icon-circle {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.check-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.check-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.check-list svg {
+  color: var(--gold);
+}
+
+/* 8.8 CTA at the bottom of the main page */
+.cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--forest-text);
+  text-align: center;
+}
+
+.cta > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(9, 29, 21, 0.8);
+}
+
+.cta .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 56rem;
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+.cta h2 {
+  font-size: clamp(2.4rem, 5vw, 3.75rem);
+}
+
+.cta p {
+  margin-top: 1.25rem;
+  max-width: 36rem;
+  opacity: 0.85;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+}
+
+.cta .btn-row {
+  justify-content: center;
+}
+
+/* ---------- 9. Forms ----------
+  <label class="field"><span>Field name</span><input ...></label> */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field > span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+}
+
+.field > span svg {
+  color: var(--gold);
+}
+
+.field--wide {
+  grid-column: 1 / -1;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--input);
+  border-radius: 0.5rem;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+  border-color: var(--gold);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.form-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.checkbox input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.15rem;
+  accent-color: var(--primary);
+}
+
+.form-card {
+  padding: 2.5rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+/* Form on a dark background (feedback) */
+.form-dark {
+  padding: 1.75rem;
+  border-radius: var(--radius);
+  background: var(--forest);
+  color: var(--forest-text);
+  box-shadow: var(--shadow);
+}
+
+.form-dark form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.form-dark .field > span {
+  color: var(--forest-muted);
+}
+
+.form-dark input,
+.form-dark textarea {
+  border-color: rgba(245, 238, 224, 0.2);
+  background: rgba(245, 238, 224, 0.05);
+  color: var(--forest-text);
+}
+
+.alert {
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.alert--error {
+  background: rgba(204, 40, 39, 0.12);
+  color: var(--danger);
+}
+
+.summary .alert--error,
+.form-dark .alert--error {
+  margin-top: 1rem;
+  background: rgba(204, 40, 39, 0.3);
+  color: var(--forest-text);
+}
+
+.alert--info {
+  background: var(--secondary);
+}
+
+.success-box {
+  padding: 2rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+  text-align: center;
+}
+
+.success-box > svg {
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto 1rem;
+  color: var(--success);
+}
+
+.success-inline {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  font-size: 1.05rem;
+}
+
+.success-inline svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--success);
+}
+
+.form-dark .success-inline svg {
+  color: var(--gold);
+}
+
+/* ---------- 10. Stránka «Izby» ---------- */
+.room-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  scroll-margin-top: 6rem;
+}
+
+.room-row + .room-row {
+  margin-top: 5rem;
+}
+
+.room-row > img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.room-row:nth-child(even) > img {
+  order: 2;
+}
+
+.room-row h2 {
+  margin-top: 0.75rem;
+  font-size: 3rem;
+}
+
+.room-row__desc {
+  margin-top: 1rem;
+  color: var(--muted-text);
+}
+
+.room-row__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+#rooms-list h3,
+.room-row h3 {
+  font-size: clamp(1.6rem, 2.2vw, 1.95rem);
+  line-height: 1.2;
+  margin-top: 0.25rem;
+  margin-bottom: 0.65rem;
+}
+
+/* Stránka s izbami: karty izieb (.room-row) a balíčky (.package-row) */
+[data-page="rooms"] .room-row > img,
+[data-page="rooms"] .package-row > img {
+  display: block;
+  transition: transform var(--dur-photo, 1000ms) var(--ease-calm, cubic-bezier(0.25, 1, 0.5, 1));
+  will-change: transform;
+}
+
+[data-page="rooms"] .room-row:hover > img,
+[data-page="rooms"] .package-row:hover > img {
+  transform: scale(1.03);
+}
+
+[data-page="rooms"] .package-row {
+  transition:
+    transform 280ms var(--ease-calm, cubic-bezier(0.25, 1, 0.5, 1)),
+    box-shadow 280ms var(--ease-calm, cubic-bezier(0.25, 1, 0.5, 1)),
+    border-color 280ms var(--ease-calm, cubic-bezier(0.25, 1, 0.5, 1));
+}
+
+[data-page="rooms"] .package-row:hover {
+  transform: translateY(-3px);
+  border-color: rgba(207, 163, 84, 0.45);
+  box-shadow: 0 12px 28px rgba(18, 36, 26, 0.12);
+}
+
+
+/* Section Špeciálne balíčky */
+.package-row {
+  display: flex;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.package-row img {
+  width: 40%;
+  object-fit: cover;
+}
+
+.package-row__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.package-row__body p {
+  flex: 1;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted-text);
+}
+
+.package-row__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.package-row__foot .price {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  color: var(--primary);
+}
+
+/* Section Akordeón */
+/* Často kladené otázky - Akordeón> (otvorí sa bez JavaScriptu) */
+.faq {
+  margin-top: 2.5rem;
+}
+
+.faq details {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  color: var(--gold);
+  transition: transform 0.2s;
+}
+
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq details p {
+  padding-bottom: 1.1rem;
+  color: var(--muted-text);
+}
+
+.faq details > summary {
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-left: 1.25rem;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #162920;
+}
+
+.faq details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq details > summary::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #1f4d36;
+}
+
+.faq details > summary::after {
+  content: "";
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  margin-right: 0.25rem;
+  border-right: 2px solid #b8923a;
+  border-bottom: 2px solid #b8923a;
+  transform: rotate(45deg);
+  transition: transform 0.25s ease;
+}
+
+.faq details[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+/* Akordeón v .faq: všetky pruhy sa postupne posúvajú hore pri rolovaní nadol a dole pri rolovaní nahor */
+[data-page="rooms"] .faq details {
+  opacity: 0;
+  transform: translateY(22px); 
+  
+  transition:
+    opacity 500ms cubic-bezier(0.25, 1, 0.5, 1),
+    transform 600ms cubic-bezier(0.25, 1, 0.5, 1),
+    border-color 240ms cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 240ms cubic-bezier(0.25, 1, 0.5, 1),
+    background-color 240ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Pri rolovaní nahor – počiatočná pozícia je hore, aby sa stĺpce posúvali nadol */
+[data-page="rooms"] .faq.is-scroll-up details:not(.is-inview) {
+  transform: translateY(-22px);
+}
+
+[data-page="rooms"] .faq details:nth-child(2) { transition-delay: 70ms; }
+[data-page="rooms"] .faq details:nth-child(3) { transition-delay: 140ms; }
+[data-page="rooms"] .faq details:nth-child(4) { transition-delay: 210ms; }
+[data-page="rooms"] .faq details:nth-child(5) { transition-delay: 280ms; }
+
+[data-page="rooms"] .faq details.is-inview {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-page="rooms"] .faq details.is-inview:hover,
+[data-page="rooms"] .faq details.is-inview:focus-within {
+  transition-delay: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-page="rooms"] .faq details {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ---------- 11. Page «Rezervácia» ---------- */
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 2.5rem;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.booking-layout .form-grid--3 > label.field {
+  position: relative;
+}
+
+.booking-steps {
+  display: grid;
+  gap: 3rem;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+legend {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+}
+
+fieldset > .form-grid,
+fieldset > .form-grid--3 {
+  margin-top: 1.5rem;
+}
+
+.step-number {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--gold-text);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.room-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.room-option {
+  display: flex;
+  gap: 1rem;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: inherit;
+  text-align: left;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.room-option:hover:not(:disabled) {
+  border-color: rgba(207, 163, 84, 0.6);
+}
+
+.room-option.is-selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+.room-option:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.room-option img {
+  width: 8rem;
+  object-fit: cover;
+}
+
+.room-option__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1rem 1rem 1rem 0;
+}
+
+.room-option__name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.room-option__cap {
+  font-size: 0.75rem;
+  color: var(--muted-text);
+}
+
+.room-option__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.free {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--success);
+}
+
+.free--none {
+  color: var(--danger);
+}
+
+.summary {
+  position: sticky;
+  top: 6rem;
+  align-self: start;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--forest);
+  color: var(--forest-text);
+  box-shadow: var(--shadow);
+}
+
+.summary > img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.summary__body {
+  padding: 1.5rem;
+}
+
+.summary__body h2 {
+  margin-top: 0.5rem;
+  font-size: 1.9rem;
+}
+
+.summary__pkg {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--gold);
+}
+
+.summary__rows {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.15rem 0;
+}
+
+.row span:last-child {
+  font-weight: 500;
+}
+
+.summary__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(245, 238, 224, 0.15);
+}
+
+.summary__total strong {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.summary .btn {
+  margin-top: 1.25rem;
+}
+
+.summary__notes {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--forest-muted);
+}
+
+.summary__notes li {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.summary__notes svg {
+  color: var(--gold);
+}
+
+.booking-done {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 5rem 1.25rem;
+  text-align: center;
+}
+
+.booking-done > svg {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto;
+  color: var(--success);
+}
+
+.booking-done > p {
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
+}
+
+.booking-done .card {
+  max-width: 24rem;
+  margin: 2rem auto 0;
+  text-align: left;
+}
+
+.booking-done .card .total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.booking-done .btn-row {
+  justify-content: center;
+}
+
+.booking-layout input.flatpickr-input[type="text"] {
+  width: 100%;
+  padding-right: 2.2rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.booking-layout input.flatpickr-input[type="text"]::placeholder {
+  color: rgba(22, 41, 32, 0.5);
+  font-weight: 400;
+}
+
+.booking-layout .form-grid--3 > label.field:has(#check-in),
+.booking-layout .form-grid--3 > label.field:has(#check-out) {
+  position: relative;
+}
+
+.booking-layout .form-grid--3 > label.field:has(#check-in)::after,
+.booking-layout .form-grid--3 > label.field:has(#check-out)::after {
+  content: "";
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.75rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.05rem 1.05rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfa354' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
+
+.booking-guests {
+  position: relative;
+}
+
+.booking-guests__trigger {
+  width: 100%;
+  min-height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: #ffffff;
+  border: 1px solid rgba(22, 41, 32, 0.2);
+  border-radius: 0.65rem;
+  color: #162920;
+  font: inherit;
+  cursor: pointer;
+}
+
+.booking-guests__trigger svg {
+  width: 1rem;
+  height: 1rem;
+  color: #cfa354;
+  flex-shrink: 0;
+}
+
+.booking-guests__panel {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: #0c1f16;
+  border: 1px solid rgba(207, 163, 84, 0.65);
+  border-radius: 0.75rem;
+  padding: 0.45rem;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.booking-guests.is-open .booking-guests__panel {
+  display: grid;
+}
+
+.booking-guests__option {
+  background: transparent;
+  border: 0;
+  border-radius: 0.45rem;
+  padding: 0.5rem 0.25rem;
+  color: #f3efe6;
+  font: inherit;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.booking-guests__option:hover {
+  background: rgba(207, 163, 84, 0.22);
+  color: #ffffff;
+}
+
+.booking-guests__option.is-selected {
+  background: #cfa354;
+  color: #0c1f16;
+  font-weight: 700;
+}
+
+.booking-layout .form-grid--3 {
+  align-items: end;
+}
+
+.booking-layout .form-grid--3 > label.field {
+  position: relative;
+}
+
+.booking-layout input.flatpickr-input[type="text"] {
+  width: 100%;
+  height: 3.1rem;
+  padding: 0.75rem 2.35rem 0.75rem 1rem;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, rgba(22, 41, 32, 0.2));
+  border-radius: var(--radius, 0.65rem);
+  color: var(--ink, #162920);
+  font: inherit;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.booking-layout input.flatpickr-input[type="text"]::placeholder {
+  color: rgba(22, 41, 32, 0.5);
+  font-weight: 400;
+}
+
+.booking-layout .form-grid--3 > label.field:has(#check-in)::after,
+.booking-layout .form-grid--3 > label.field:has(#check-out)::after {
+  content: "";
+  position: absolute;
+  right: 0.85rem;
+  top: calc(50% + 0.7rem);
+  transform: translateY(-50%);
+  width: 1rem;
+  height: 1rem;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1rem 1rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfa354' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
+
+.booking-guests {
+  position: relative;
+}
+
+.booking-guests__trigger {
+  width: 100%;
+  height: 3.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0.85rem 0.75rem 1rem;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, rgba(22, 41, 32, 0.2));
+  border-radius: var(--radius, 0.65rem);
+  color: var(--ink, #162920);
+  font: inherit;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.booking-guests__trigger svg {
+  width: 1rem;
+  height: 1rem;
+  color: #cfa354;
+  flex-shrink: 0;
+}
+
+/* Jeden zlatý akcent pre celý formulár na stránke rezervácie*/
+.booking-layout input:not([type="checkbox"]):not([type="radio"]),
+.booking-layout select,
+.booking-layout textarea,
+.booking-guests__trigger {
+  color: #12241a;
+  transition:
+    border-color 240ms cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 240ms cubic-bezier(0.25, 1, 0.5, 1),
+    background-color 240ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Horné polia výberu (dátumy a hostia) – mierne tučnejšie písmo */
+.booking-layout input.flatpickr-input[type="text"],
+.booking-guests__trigger {
+  font-weight: 600;
+}
+
+/* Dolné vstupné polia (kontakty, poznámky) – pohodlné písmo na písanie */
+.booking-layout input[type="text"]:not(.flatpickr-input),
+.booking-layout input[type="email"],
+.booking-layout input[type="tel"],
+.booking-layout textarea {
+  font-weight: 500;
+}
+
+/* Reaction when hovering the cursor over any form field */
+.booking-layout input:not([type="checkbox"]):not([type="radio"]):hover,
+.booking-layout select:hover,
+.booking-layout textarea:hover,
+.booking-guests__trigger:hover {
+  border-color: var(--gold);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(207, 163, 84, 0.16);
+}
+
+/* Reakcia na kliknutie/zaostrenie */
+.booking-layout input:not([type="checkbox"]):not([type="radio"]):focus,
+.booking-layout select:focus,
+.booking-layout textarea:focus,
+.booking-guests.is-open .booking-guests__trigger,
+.booking-guests__trigger:focus-visible {
+  outline: none;
+  border-color: var(--gold);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(207, 163, 84, 0.24);
+}
+
+
+
+/* ---------- 12. Page «Reštaurácia» ---------- */
+.photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.photo-pair img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); }
+.photo-pair img:last-child { margin-top: 2.5rem; }
+.info-row { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; font-size: 0.875rem; }
+.info-row > * { display: flex; align-items: center; gap: 0.5rem; }
+.info-row a:hover { color: var(--gold); }
+.info-row svg { color: var(--gold); }
+.rest-meta-box {
+  background: #ffffff;
+  border: 1px solid rgba(22, 41, 32, 0.06);
+  border-radius: var(--radius, 12px);
+  padding: 1.35rem 1.6rem;
+  box-shadow: var(--shadow, 0 12px 32px rgba(22, 41, 32, 0.06));
+}
+
+.rest-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+}
+
+.rest-meta-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(22, 41, 32, 0.88);
+}
+
+.rest-meta-label svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--gold, #cfa354);
+  flex-shrink: 0;
+}
+
+.rest-meta-value {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--green-dark, #162920);
+}
+
+.rest-meta-contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 0.95rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(22, 41, 32, 0.1);
+}
+
+.rest-meta-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--green-dark, #162920);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.rest-meta-phone svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--gold, #cfa354);
+  flex-shrink: 0;
+}
+
+.rest-meta-phone:hover {
+  color: var(--gold, #cfa354);
+}
+
+#table-form .form-grid--3 {
+  align-items: end;
+}
+
+#table-form .form-grid--3 > label.field {
+  position: relative;
+}
+
+#table-form input.flatpickr-input[type="text"],
+#table-form .booking-dropdown__trigger {
+  width: 100%;
+  height: 3.1rem;
+  padding: 0.75rem 2.35rem 0.75rem 1rem;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, rgba(22, 41, 32, 0.2));
+  border-radius: var(--radius, 0.65rem);
+  color: var(--ink, #162920);
+  font: inherit;
+  cursor: pointer;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#table-form .booking-dropdown__trigger {
+  padding-right: 0.85rem;
+}
+
+#table-form .booking-dropdown__trigger svg {
+  width: 1rem;
+  height: 1rem;
+  color: #cfa354;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+#table-form .booking-dropdown.is-open .booking-dropdown__trigger svg {
+  transform: rotate(180deg);
+}
+
+#table-form input.flatpickr-input[type="text"]::placeholder {
+  color: rgba(22, 41, 32, 0.5);
+  font-weight: 400;
+}
+
+#table-form .form-grid--3 > label.field:has(#t-date)::after {
+  content: "";
+  position: absolute;
+  right: 0.85rem;
+  top: calc(50% + 0.7rem);
+  transform: translateY(-50%);
+  width: 1rem;
+  height: 1rem;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1rem 1rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfa354' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
+
+#table-form .booking-dropdown {
+  position: relative;
+}
+
+#table-form .booking-dropdown__panel {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: #0c1f16;
+  border: 1px solid rgba(207, 163, 84, 0.65);
+  border-radius: 0.75rem;
+  padding: 0.45rem;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+  max-height: 15rem;
+  overflow-y: auto;
+  gap: 0.35rem;
+}
+
+#table-form .booking-dropdown.is-open .booking-dropdown__panel {
+  display: grid;
+}
+
+#table-form .booking-dropdown__panel--time {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#table-form .booking-dropdown__panel--guests {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+#table-form .booking-dropdown__option {
+  background: transparent;
+  border: 0;
+  border-radius: 0.45rem;
+  padding: 0.5rem 0.35rem;
+  color: #f3efe6;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+#table-form .booking-dropdown__option:hover:not(:disabled) {
+  background: rgba(207, 163, 84, 0.22);
+  color: #ffffff;
+}
+
+#table-form .booking-dropdown__option.is-selected {
+  background: #cfa354;
+  color: #0c1f16;
+  font-weight: 700;
+}
+
+#table-form .booking-dropdown__option:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.chips { 
+  display: flex; 
+  flex-wrap: wrap; 
+  justify-content: center; 
+  gap: 0.5rem; 
+  margin-top: 2.5rem; 
+}
+
+.chip { 
+  padding: 0.5rem 1rem; 
+  border: 1px solid var(--border); 
+  border-radius: 999px; 
+  background: var(--card); 
+  color: var(--text); 
+  font-size: 0.875rem; 
+}
+
+.chip:hover { 
+  border-color: var(--gold); 
+}
+
+.chip.is-active { 
+  border-color: var(--primary); 
+  background: var(--primary); 
+  color: var(--primary-text); 
+}
+
+.menu-list {
+  list-style: none; 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 2rem 3rem; 
+  margin: 3rem 0 0; 
+  padding: 0; 
+}
+
+.menu-item { 
+  padding-bottom: 1.5rem; 
+  border-bottom: 1px solid var(--border); 
+}
+
+.menu-item__head { 
+  display: flex; 
+  align-items: baseline; 
+  gap: 0.75rem; 
+}
+
+.menu-item__head h3 { 
+  font-size: 1.5rem; 
+}
+
+.menu-item__dots { 
+  flex: 1; 
+  border-bottom: 1px dotted var(--border); 
+}
+
+.menu-item__price { 
+  font-family: var(--font-display); 
+  font-size: 1.5rem; 
+  color: var(--primary); 
+}
+
+.menu-item p { 
+  margin-top: 0.25rem; 
+  font-size: 0.875rem; 
+  color: var(--muted-text); 
+}
+
+.menu-item__tags { 
+  display: flex; 
+  flex-wrap: wrap; 
+  align-items: center; 
+  gap: 0.5rem; 
+  margin-top: 0.75rem; 
+  font-size: 0.75rem; 
+  color: var(--muted-text); 
+}
+
+/* Fotografie v bloku .photo-pair na stránke Reštaurácia */
+[data-page="restaurant"] .photo-pair .rest-photo-frame {
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+[data-page="restaurant"] .photo-pair .rest-photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius);
+  transition: transform var(--dur-photo, 1000ms) var(--ease-calm, cubic-bezier(0.25, 1, 0.5, 1));
+  will-change: transform;
+}
+
+[data-page="restaurant"] .photo-pair .rest-photo-frame:hover img {
+  transform: scale(1.035);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-page="restaurant"] .photo-pair .rest-photo-frame img {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Reaction on hover */
+[data-page="restaurant"]
+  #table-form
+  input:not([type="checkbox"]):not([type="radio"]):hover,
+[data-page="restaurant"] #table-form select:hover,
+[data-page="restaurant"] #table-form textarea:hover,
+[data-page="restaurant"] #table-form button[type="button"]:hover,
+[data-page="restaurant"] .booking-guests__trigger:hover {
+  border-color: var(--gold);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(207, 163, 84, 0.16);
+}
+
+
+/* Veľká fotografia na stránke o wellnesse */
+.wellness-media {
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.wellness-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius);
+  transition: transform var(--dur-photo, 1000ms)
+    var(--ease-calm, cubic-bezier(0.25, 1, 0.5, 1));
+  will-change: transform;
+}
+
+.wellness-media:hover img {
+  transform: scale(1.035);
+}
+
+/* ---------- 13. «Recenzie», «Kontakt» ---------- */
+.side-layout {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 3rem;
+}
+
+.side-layout > aside {
+  position: sticky;
+  top: 6rem;
+  align-self: start;
+}
+
+.rating-hero {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.rating-hero strong {
+  font-family: var(--font-display);
+  font-size: 3.75rem;
+  font-weight: 500;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.rating-hero small {
+  display: block;
+  opacity: 0.8;
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 1rem;
+  color: var(--gold);
+}
+
+.stars svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.star-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 1.75rem;
+}
+
+.star-picker button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--gold);
+}
+
+.star-picker svg {
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+}
+
+.star-picker button.is-on svg {
+  opacity: 1;
+  fill: currentColor;
+}
+
+.stars i[data-lucide],
+.star-picker i[data-lucide] {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+}
+
+.hero .eyebrow,
+.page-hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hero .eyebrow::before,
+.page-hero .eyebrow::before {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Zlaté zvýraznenie pre tmavý formulár recenzie (.form-dark / #review-form) */
+[data-page="reviews"] .form-dark .field input,
+[data-page="reviews"] .form-dark .field textarea,
+[data-page="reviews"] .form-dark .star-picker button {
+  color: #faf5ea;
+  transition:
+    border-color 240ms cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 240ms cubic-bezier(0.25, 1, 0.5, 1),
+    background-color 240ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+[data-page="reviews"] .form-dark .field input:hover,
+[data-page="reviews"] .form-dark .field textarea:hover {
+  border-color: var(--gold);
+  background-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 3px rgba(207, 163, 84, 0.18);
+}
+
+[data-page="reviews"] .form-dark .field input:focus,
+[data-page="reviews"] .form-dark .field textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  background-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(207, 163, 84, 0.26);
+}
+
+/* Svetlo zlaté zvýraznenie hviezdičiek vo výbere hodnotenia (.star-picker) */
+[data-page="reviews"] .form-dark .star-picker button:hover,
+[data-page="reviews"] .form-dark .star-picker button:focus-visible {
+  outline: none;
+  border-color: var(--gold);
+  background-color: rgba(207, 163, 84, 0.14);
+  box-shadow: 0 0 0 3px rgba(207, 163, 84, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-page="reviews"] .form-dark .field input,
+  [data-page="reviews"] .form-dark .field textarea,
+  [data-page="reviews"] .form-dark .star-picker button {
+    transition: none !important;
+  }
+}
+
+.contact-tiles {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.contact-tile {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  transition: border-color 0.2s;
+}
+
+.contact-tile:hover {
+  border-color: var(--gold);
+}
+
+.contact-tile svg {
+  margin-top: 0.25rem;
+  color: var(--gold);
+}
+
+.contact-tile small {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+}
+
+.contact-tile strong {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.address-box {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  background: var(--forest);
+  color: var(--forest-text);
+}
+
+.address-box svg {
+  margin-top: 0.25rem;
+  color: var(--gold);
+}
+
+.address-box small {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--forest-muted);
+}
+
+.map {
+  width: 100%;
+  height: 18rem;
+  margin-top: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Zlaté zvýraznenie pre formulár na stránke Kontakt (.form-card / #contact-form) */
+[data-page="contact"] .form-card .field input,
+[data-page="contact"] .form-card .field select,
+[data-page="contact"] .form-card .field textarea {
+  color: #12241a;
+  font-weight: 500;
+  transition:
+    border-color 240ms cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 240ms cubic-bezier(0.25, 1, 0.5, 1),
+    background-color 240ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+[data-page="contact"] .form-card .field input:hover,
+[data-page="contact"] .form-card .field select:hover,
+[data-page="contact"] .form-card .field textarea:hover {
+  border-color: var(--gold);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(207, 163, 84, 0.16);
+}
+
+[data-page="contact"] .form-card .field input:focus,
+[data-page="contact"] .form-card .field select:focus,
+[data-page="contact"] .form-card .field textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(207, 163, 84, 0.24);
+}
+
+/* ---------- 14. Pätička (rovnaká na všetkých stránkach) ---------- */
+.site-footer {
+  background: var(--forest);
+  color: var(--forest-text);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.site-footer p,
+.site-footer ul {
+  color: var(--forest-muted);
+  font-size: 0.9rem;
+}
+
+.site-footer h3 {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.site-footer ul {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.site-footer li {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.site-footer li svg {
+  margin-top: 0.2rem;
+  color: var(--gold);
+}
+
+.site-footer a:hover {
+  color: var(--gold);
+}
+
+.socials {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgba(245, 238, 224, 0.2);
+  border-radius: 50%;
+}
+
+.socials a:hover {
+  border-color: var(--gold);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(245, 238, 224, 0.1);
+}
+
+.footer-bottom .container {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  font-size: 0.75rem;
+  color: var(--forest-muted);
+}
+
+/* ---------- 16. Odznaky, stavy a oznámenia ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.badge--gold {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--gold-text);
+}
+
+.badge--gold svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: currentColor;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.status--pending {
+  color: var(--warning);
+}
+
+.status--confirmed {
+  color: var(--success);
+}
+
+.status--cancelled {
+  color: var(--danger);
+}
+
+.spinner {
+  display: none;
+  width: 2rem;
+  height: 2rem;
+  margin: 2rem 0;
+  border: 3px solid rgba(207, 163, 84, 0.25);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.side-layout .spinner {
+  display: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 100;
+  transform: translateX(-50%);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--forest);
+  color: var(--forest-text);
+  box-shadow: var(--shadow);
+  font-size: 0.875rem;
+}
+
+.toast--error {
+  background: var(--danger);
+}
+
+/* ---------- 17. Responzivita a animácie ---------- */
+@media (max-width: 1280px) {
+  .container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: 1.2rem;
+  }
+
+  .nav {
+    display: flex;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .nav,
+  .header-phone {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .split,
+  .room-row,
+  .booking-layout,
+  .side-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro-photo {
+    max-width: 100%;
+  }
+
+  .room-row:nth-child(even) > img {
+    order: 0;
+  }
+
+  .summary,
+  .side-layout > aside {
+    position: static;
+  }
+
+  .hero__inner {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .staybar {
+    max-width: 21rem;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 900px) {
+  .intro-photo img {
+    max-height: 24rem;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 4rem 0;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .form-grid,
+  .form-grid--3,
+  .room-options,
+  .menu-list,
+  .contact-tiles,
+  .check-list {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom .container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .staybar {
+    max-width: 21rem;
+    padding: 0.8rem;
+  }
+
+  .staybar__fields {
+    grid-template-columns: 1fr;
+  }
+
+  .header-actions .lang-switch,
+  .header-actions .btn {
+    display: none;
+  }
+
+  .package-row img {
+    display: none;
+  }
+
+  .form-card {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .rest-meta-grid,
+  .rest-meta-contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .intro-photo img {
+    max-height: 17.5rem;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Animácie */
+:root {
+  --ease-calm: cubic-bezier(0.25, 1, 0.5, 1);
+  --dur-quick: 260ms;
+  --dur-card: 550ms;
+  --dur-photo: 1000ms;
+}
+
+/* Hlavička a navigácia */
+.site-header {
+  transition:
+    background-color 360ms var(--ease-calm),
+    border-color 360ms var(--ease-calm),
+    backdrop-filter 360ms var(--ease-calm),
+    box-shadow 360ms var(--ease-calm);
+}
+
+.site-header nav a,
+.nav-link {
+  position: relative;
+  transition:
+    color var(--dur-quick) var(--ease-calm),
+    opacity var(--dur-quick) var(--ease-calm);
+}
+
+.site-header nav a::after,
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms var(--ease-calm);
+}
+
+.site-header nav a:hover::after,
+.site-header nav a.is-active::after,
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.lang-switch button,
+.chip {
+  transition:
+    background-color var(--dur-quick) var(--ease-calm),
+    color var(--dur-quick) var(--ease-calm),
+    border-color var(--dur-quick) var(--ease-calm),
+    box-shadow var(--dur-quick) var(--ease-calm);
+}
+
+/* Tlačidlá a polia formulárov */
+button,
+[type="submit"],
+.btn,
+.booking-dropdown__trigger,
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  transition:
+    background-color var(--dur-quick) var(--ease-calm),
+    border-color var(--dur-quick) var(--ease-calm),
+    box-shadow var(--dur-quick) var(--ease-calm),
+    color var(--dur-quick) var(--ease-calm),
+    opacity var(--dur-quick) var(--ease-calm);
+}
+
+.booking-dropdown__trigger:focus-visible,
+input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(207, 163, 84, 0.22);
+}
+
+/* Šípky v rozbaľovacích paneloch */
+.booking-dropdown__trigger svg,
+.booking-dropdown__trigger i,
+.booking-guests__trigger svg {
+  transition: transform var(--dur-quick) var(--ease-calm);
+}
+
+.booking-dropdown.is-open .booking-dropdown__trigger svg,
+.booking-dropdown.is-open .booking-dropdown__trigger i {
+  transform: rotate(180deg);
+}
+
+/* Karty a fotografie */
+.room-card,
+.review-card,
+.card,
+.package-card {
+  transition:
+    transform var(--dur-card) var(--ease-calm),
+    box-shadow var(--dur-card) var(--ease-calm),
+    border-color var(--dur-card) var(--ease-calm);
+}
+
+.room-card:hover,
+.review-card:hover,
+.card:hover,
+.package-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(9, 29, 21, 0.12);
+}
+
+.room-card__photo img,
+.exp-card img,
+.package-card img,
+.intro-photo img {
+  transition: transform var(--dur-photo) var(--ease-calm);
+}
+
+.room-card:hover .room-card__photo img,
+.exp-card:hover img,
+.package-card:hover img,
+.intro-photo:hover img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+.room-option {
+  overflow: hidden;
+  transition:
+    transform 450ms cubic-bezier(0.25, 1, 0.5, 1),
+    border-color 260ms cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 450ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.room-option img {
+  transition: transform 900ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.room-option:hover:not(:disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(9, 29, 21, 0.16);
+}
+
+.room-option:hover:not(:disabled) img {
+  transform: scale(1.05);
+}
+
+.room-option:active:not(:disabled) {
+  transform: translateY(-1px) scale(0.992);
+}
+
+.room-option:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-option,
+  .room-option img {
+    transition: none !important;
+    transform: none !important;
+  }
+}
