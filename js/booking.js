@@ -1,15 +1,4 @@
-/* =====================================================================
-   booking.js — REZERVÁCIA IZBY (rezervacia.html)
-   ---------------------------------------------------------------------
-   Ako to funguje:
-1. Načítame parametre z adresy (?room=deluxe&checkIn=...)
-2. Načítame izby a balíčky z databázy
-3. Pri každej zmene dátumov/hostí sa pýtame databázy, koľko izieb je voľných
-4. Vykreslíme karty izieb a súhrn s cenou
-5. Overíme formulár a odošleme rezerváciu do databázy
-   DÔLEŽITÉ: skutočnú cenu a voľné kapacity ešte raz vypočíta samotná databáza
-   pri ukladaní — cenu z prehliadača nie je možné sfalšovať.
-   ===================================================================== */
+// booking.js — REZERVÁCIA IZBY (rezervacia.html)
 
 /* ---------- Stav stránky (všetko, čo si vybral hosť) ---------- */
 const state = {
@@ -146,12 +135,8 @@ inFp = flatpickr(checkIn, {
 
 /* ---------- 2. Načítanie údajov ---------- */
 async function load() {
-  const [r, p] = await Promise.all([
-    db.from("rooms").select("*").eq("is_active", true).order("sort_order"),
-    db.from("packages").select("*").eq("is_active", true).order("sort_order"),
-  ]);
-  state.rooms = r.data || [];
-  state.packages = p.data || [];
+  state.rooms = ROOMS.filter((x) => x.is_active).sort((a, b) => a.sort_order - b.sort_order);
+  state.packages = PACKAGES.filter((x) => x.is_active).sort((a, b) => a.sort_order - b.sort_order);
 
   state.pkg = state.packages.find((x) => x.slug === params.get("pkg")) || null;
   const slug = params.get("room") || (state.pkg && PACKAGE_ROOM[state.pkg.slug]);
@@ -170,14 +155,20 @@ async function load() {
 async function loadAvailability() {
   state.free = {};
   if (checkIn.value && checkOut.value && checkOut.value > checkIn.value) {
-    const { data } = await db.rpc("room_availability", { _check_in: checkIn.value, _check_out: checkOut.value });
-    (data || []).forEach((row) => (state.free[row.room_id] = row.available));
+    // Voľné izby = počet izbových kusov (units) mínus demo-rezervácie v tomto prehliadači
+    const booked = readLocal("room_bookings");
+    state.rooms.forEach((room) => {
+      const taken = booked.filter((b) =>
+        b.room_id === room.id && b.check_in < checkOut.value && b.check_out > checkIn.value
+      ).length;
+      state.free[room.id] = Math.max(0, (room.units || 1) - taken);
+    });
   }
   render();
 }
 
 
-/* ---------- Kontrola dátumov a hostí (rovnaké pravidlá ako v databáze) ---------- */
+/* ---------- Kontrola dátumov a hostí (pravidlá z config.js) ---------- */
 function checkStay(room) {
   if (!checkIn.value || !checkOut.value) return "book.err.dates";
   if (checkIn.value < today) return "book.err.past";
@@ -306,7 +297,7 @@ form.addEventListener("submit", async (event) => {
 
   const button = $("booking-submit");
   setBusy(button, true);
-  const { error } = await db.from("room_bookings").insert({
+  saveLocal("room_bookings", {
     room_id: room.id,
     check_in: checkIn.value,
     check_out: checkOut.value,
@@ -317,12 +308,6 @@ form.addEventListener("submit", async (event) => {
     note: $("note").value.trim(),
   });
   setBusy(button, false);
-
-  if (error) {
-    showError(dbErrorKey(error.message));
-    loadAvailability();
-    return;
-  }
 
   const nights = nightsBetween(checkIn.value, checkOut.value);
   form.hidden = true;

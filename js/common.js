@@ -1,34 +1,10 @@
-/* =====================================================================
-   common.js — SPOLOČNÝ KÓD pre všetky stránky
-   ---------------------------------------------------------------------
-   Poradie načítania na každej stránke (v dolnej časti <body>):
-1. supabase-js (knižnica na prácu s databázou, z internetu)
-2. lucide (ikony, z internetu)
-3. js/config.js        — nastavenia
-4. js/translations.js  — texty
-5. js/common.js        — tento súbor
-6. js/<stránka>.js    — kód konkrétnej stránky
-   Sekcie súboru:
-1. Databáza
-2. Jazyk (SK / EN)
-3. Pomocné funkcie: ceny, dátumy, bezpečné HTML, hviezdičky
-4. Kontakty z config.js → do HTML
-5. Hlavička: rolovanie, aktívne menu, mobilné menu
-6. Chyby databázy → zrozumiteľný text
-7. Spustenie
-   ===================================================================== */
+// common.js — SPOLOČNÝ KÓD pre všetky stránky
 
 
-/* ---------- 1. Databáza ----------
-   db — je „klient“ databázy. Príklady:
-     const { data, error } = await db.from("rooms").select("*");
-     const { error } = await db.from("reviews").insert({ ... });          */
-const db = window.supabase.createClient(DB_URL, DB_KEY);
-
-
-/* ---------- 2. Jazyk ---------- */
+/* ---------- 1. Jazyk ---------- */
 const LANG_KEY = "horsky-sen-lang";            // kde si prehliadač pamätá voľbu jazyka
-let lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "sk";
+let lang = "sk";
+try { if (localStorage.getItem(LANG_KEY) === "en") lang = "en"; } catch (e) { /* úložisko nemusí byť dostupné */ }
 const langListeners = [];                     // funkcie, ktoré treba znova spustiť pri zmene jazyka
 
 /** Vráti text podľa kľúča: t("nav.home") → "Úvod".
@@ -40,7 +16,7 @@ function t(key, vars = {}) {
   return text;
 }
 
-/** Zoberie z riadku databázy pole v potrebnom jazyku: pick(room, "name") → room.name_sk alebo room.name_en */
+/** Zoberie z položky v data.js pole v potrebnom jazyku: pick(room, "name") → room.name_sk alebo room.name_en */
 function pick(row, field) {
   return row[`${field}_${lang}`] || row[`${field}_sk`] || "";
 }
@@ -61,9 +37,9 @@ function applyTranslations() {
 
 function setLang(newLang) {
   lang = newLang;
-  localStorage.setItem(LANG_KEY, newLang);
+  try { localStorage.setItem(LANG_KEY, newLang); } catch (e) { /* nevadí */ }
   applyTranslations();
-  langListeners.forEach((fn) => fn());   // prekreslíme údaje z databázy v novom jazyku
+  langListeners.forEach((fn) => fn());   // prekreslíme obsah v novom jazyku
   refreshIcons();
 }
 
@@ -73,7 +49,7 @@ function onLangChange(fn) {
 }
 
 
-/* ---------- 3. Pomocné funkcie ---------- */
+/* ---------- 2. Pomocné funkcie ---------- */
 
 /** 120 → "120 €" (formát závisí od jazyka) */
 function formatEUR(value) {
@@ -85,7 +61,7 @@ function formatEUR(value) {
   }).format(n);
 }
 
-/** Dátum → "2026-12-20" (formát, ktorému rozumejú <input type="date"> a databáza) */
+/** Dátum → "2026-12-20" (formát, ktorému rozumejú <input type="date">) */
 function toISODate(date) {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, "0");
@@ -144,7 +120,7 @@ function starsHtml(value) {
   return html + "</span>";
 }
 
-/** Cesta k fotografii podľa image_key z databázy */
+/** Cesta k fotografii podľa image_key z data.js */
 function imageFor(key) {
   return IMAGES[key] || IMAGES["room-standard"];
 }
@@ -180,7 +156,7 @@ function setBusy(button, busy) {
 }
 
 
-/* ---------- 4. Kontakty z config.js → do HTML ----------
+/* ---------- 3. Kontakty z config.js → do HTML ----------
    V HTML píšeme napríklad:  <a data-phone="hotel"></a>
    a sem sa automaticky dosadí číslo a odkaz z config.js. */
 function fillContacts() {
@@ -209,7 +185,7 @@ function fillContacts() {
 }
 
 
-/* ---------- 5. Hlavička ---------- */
+/* ---------- 4. Hlavička ---------- */
 function setupHeader() {
   const header = document.querySelector(".site-header");
   if (!header) return;
@@ -240,22 +216,6 @@ function setupHeader() {
     btn.addEventListener("click", () => setLang(btn.dataset.lang));
   });
 }
-
-
-/* ---------- 6. Chyby databázy → zrozumiteľný text ----------
-   Databáza sama overuje rezerváciu a vracia kódy chýb
-   (NOT_AVAILABLE, DATE_IN_PAST ...). Tu ich prekladáme pre hosťa. */
-function dbErrorKey(message = "") {
-  if (message.includes("NOT_AVAILABLE")) return "book.err.notAvailable";
-  if (message.includes("DATE_IN_PAST")) return "book.err.past";
-  if (message.includes("STAY_TOO_LONG")) return "book.err.tooLong";
-  if (message.includes("TOO_MANY_GUESTS") || message.includes("INVALID_GUESTS")) return "book.err.guests";
-  if (message.includes("INVALID_DATES")) return "book.err.dates";
-  if (message.includes("OUTSIDE_HOURS")) return "rest.err.hours";
-  if (/INVALID_(NAME|EMAIL|PHONE)/.test(message)) return "book.err.contact";
-  return "common.error";
-}
-
 
 
 /* ---------- Zobrazovanie prvkov pri posúvaní ---------- */
@@ -297,7 +257,7 @@ function setupScrollReveal() {
 
 
 
-/* ---------- 7. Spustenie (vykoná sa na každej stránke) ---------- */
+/* ---------- 5. Spustenie (vykoná sa na každej stránke) ---------- */
 fillContacts();
 applyTranslations();
 setupHeader();

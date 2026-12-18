@@ -1,8 +1,4 @@
-/* ================================
- restaurant.js — (restauracia.html)
-1. Menu z databázy + filtrovanie podľa kategórií
-2. Formulár na rezerváciu stola
-   ================================ */
+//  restaurant.js — (restauracia.html)
 
 const CATEGORIES = ["starters", "soups", "mains", "pasta", "desserts", "drinks"];
 let menu = [];
@@ -10,14 +6,10 @@ let activeCategory = "all";
 
 
 /* ---------- 1. Menu ---------- */
-async function loadMenu() {
-  const { data } = await db
-    .from("menu_items")
-    .select("*")
-    .eq("is_available", true)      
-    .order("category")
-    .order("sort_order");
-  menu = data || [];
+function loadMenu() {
+  menu = MENU_ITEMS
+    .filter((m) => m.is_available)
+    .sort((a, b) => CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category) || a.sort_order - b.sort_order);
   renderMenu();
 }
 
@@ -84,7 +76,7 @@ $("table-form").addEventListener("submit", async (event) => {
   if (name.length < 2 || phone.length < 6) return showTableError("book.err.contact");
 
   setBusy($("t-submit"), true);
-  const { error } = await db.from("table_reservations").insert({
+  saveLocal("table_reservations", {
     reservation_date: $("t-date").value,
     reservation_time: $("t-time").value,
     guests: Number($("t-guests").value),
@@ -94,7 +86,6 @@ $("table-form").addEventListener("submit", async (event) => {
     note: $("t-note").value.trim(),
   });
   setBusy($("t-submit"), false);
-  if (error) return showTableError(dbErrorKey(error.message));
 
   $("table-form").hidden = true;
   $("table-done").hidden = false;

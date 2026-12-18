@@ -1,19 +1,11 @@
-/* =====================================================================
-   rooms.js — stránka „Izby a balíčky“ (izby.html)
-   Načíta izby a balíčky z databázy a vykreslí ich.
-   Zvyšok stránky (čo je v cene, otázky) — bežné HTML.
-   ===================================================================== */
+// rooms.js — stránka „Izby a balíčky“ (izby.html)
 
 let rooms = [];
 let packages = [];
 
-async function load() {
-  const [r, p] = await Promise.all([
-    db.from("rooms").select("*").eq("is_active", true).order("sort_order"),
-    db.from("packages").select("*").eq("is_active", true).order("sort_order"),
-  ]);
-  rooms = r.data || [];
-  packages = p.data || [];
+function load() {
+  rooms = ROOMS.filter((x) => x.is_active).sort((a, b) => a.sort_order - b.sort_order);
+  packages = PACKAGES.filter((x) => x.is_active).sort((a, b) => a.sort_order - b.sort_order);
   render();
 }
 

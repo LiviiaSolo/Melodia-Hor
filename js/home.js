@@ -1,9 +1,4 @@
-/* =====================================================================
-   home.js — HLAVNÁ stránka (index.html)
-1. Formulár vyhľadávania dátumov → presmerovanie na rezervacia.html
-2. Načítanie z databázy: izby, balíčky, recenzie
-3. Vykreslenie kariet
-   ===================================================================== */
+//  home.js — HLAVNÁ stránka (index.html)
 
 const GUEST_PHOTOS = ["images/guest-1.jpg", "images/guest-2.jpg", "images/guest-3.jpg"];
 let rooms = [];
@@ -47,17 +42,11 @@ if (staybar) {
 }
 
 
-/* ---------- 2. Načítanie z databázy ---------- */
-async function load() {
-  // Tri dopyty naraz
-  const [r, p, v] = await Promise.all([
-    db.from("rooms").select("*").eq("is_active", true).order("sort_order"),
-    db.from("packages").select("*").eq("is_active", true).order("sort_order"),
-    db.from("reviews").select("id, author_name, rating, body, created_at").eq("is_published", true).order("created_at", { ascending: false }),
-  ]);
-  rooms = r.data || [];
-  packages = p.data || [];
-  reviews = v.data || [];
+/* ---------- 2. Načítanie obsahu z data.js ---------- */
+function load() {
+  rooms = ROOMS.filter((x) => x.is_active).sort((a, b) => a.sort_order - b.sort_order);
+  packages = PACKAGES.filter((x) => x.is_active).sort((a, b) => a.sort_order - b.sort_order);
+  reviews = REVIEWS.filter((x) => x.is_published).sort((a, b) => b.created_at.localeCompare(a.created_at));
   render();
 }
 

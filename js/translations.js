@@ -1,15 +1,4 @@
-/* =============================
-   translations.js — VŠETKY TEXTY STRÁNKY v dvoch jazykoch
-   ------------------------------
-- „sk“ — slovenčina (hlavný jazyk stránky), „en“ — angličtina.
-- Ľavý kláves (napríklad „nav.home“) sa v HTML používa takto:
-<a data-i18n="nav.home"></a>
-a v JavaScripte takto: t("nav.home")
-- Ak chcete zmeniť text — zmeňte ho tu v OBOCH jazykoch.
-- {n}, {email}, {in}, {out} — miesta, kde JavaScript nahrádza hodnoty.
-- Názvy izieb, položky menu, balíčky a recenzie sa ukladajú do databázy
-(menia sa v administrátorskom paneli), nie tu.
-   ===============================*/
+// translations.js
 
 const TRANSLATIONS = {
   sk: {

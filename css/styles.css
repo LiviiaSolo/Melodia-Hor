@@ -1,53 +1,31 @@
-/* ==========================================================================
-   styles.css – Hotel Melódia Hôr
-   Obsah:
-   1. Farby, premenné, písma
-   2. Základné štýly (telo, nadpisy, odkazy)
-   3. Mriežka a kontajnery
-   4. Tlačidlá
-   5. Hlavička (menu) a mobilné menu
-   6. Sekcia Hero
-   7. Vyhľadávanie termínov na úvodnej stránke
-   8. Karty: izby, balíčky, zážitky, recenzie, výhody
-   9. Formuláre
-   10. Stránka „Izby“
-   11. Stránka „Rezervácia“
-   12. Stránka „Reštaurácia“ (menu)
-   13. Stránky „Recenzie“ a „Kontakt“
-   14. Pätička (Footer)
-   15. Vyhradené pre neskoršie rozšírenia
-   16. Odznaky, stavy a oznámenia
-   17. Responzivita (tablety a telefóny) a animácie
-   ========================================================================== */
+ /* styles.css — Hotel Melódia Hôr */
 
-/* ---------- 1. Farby, premenné, písma ---------- */
+/* Variables */
+
 :root {
-  /* Hlavné farby */
-  --bg: #faf6ee; /* pozadie stránky – slonovinová kosť */
-  --text: #12241a; /* hlavný text – tmavozelená */
-  --card: #fefbf6; /* pozadie kariet a formulárov */
-  --primary: #163e2d; /* lesná zelená (tlačidlá, akcenty) */
-  --primary-text: #faf5ea; /* text na zelenom tlačidle */
-  --secondary: #eee7d9; /* svetlobéžové pozadie sekcií */
-  --muted-text: #526259; /* sivastozelený vedľajší text */
-  --border: #dcd3c2; /* oddeľovače a okraje */
-  --input: #d5cdbc; /* okraje formulárových polí */
-  --gold: #cfa354; /* zlatá – hlavný akcent */
-  --gold-text: #091a11; /* text na zlatom tlačidle */
-  --forest: #091d15; /* najtmavšia zelená (hlavička, pätička) */
-  --forest-text: #f5eee0; /* text na tmavozelenej */
-  --forest-muted: #abb19c; /* tlmený text na tmavozelenej */
-  --success: #33854a; /* „Potvrdená“, „Voľné“ */
-  --warning: #d58d25; /* „Čaká“ */
-  --danger: #cc2827; /* chyby, „Obsadené“ */
+  --bg: #faf6ee;
+  --text: #12241a; 
+  --card: #fefbf6; 
+  --primary: #163e2d; 
+  --primary-text: #faf5ea; 
+  --secondary: #eee7d9;
+  --muted-text: #526259; 
+  --border: #dcd3c2; 
+  --input: #d5cdbc; 
+  --gold: #cfa354; 
+  --gold-text: #091a11; 
+  --forest: #091d15; 
+  --forest-text: #f5eee0; 
+  --forest-muted: #abb19c; 
+  --success: #33854a; 
+  --warning: #d58d25; 
+  --danger: #cc2827; 
 
-  /* Písma (načítané z Google Fonts v <head> každej stránky) */
-  --font-display: "Cormorant Garamond", "Times New Roman", serif; /* Nadpisy */
-  --font-sans: "Manrope", system-ui, sans-serif; /* Bežný text */
+  --font-display: "Cormorant Garamond", "Times New Roman", serif; 
+  --font-sans: "Manrope", system-ui, sans-serif; 
 
-  /* Rozmery a tieňovanie */
-  --radius: 0.75rem; /* zaoblenie rohov kariet */
-  --container: 120rem; /* maximálna šírka obsahu (1920 px) */
+  --radius: 0.75rem; 
+  --container: 120rem; 
   --shadow: 0 20px 50px -25px rgba(9, 29, 21, 0.35);
   --hero-overlay: linear-gradient(
     180deg,
@@ -55,9 +33,15 @@
     rgba(1, 15, 8, 0.15) 40%,
     rgba(0, 11, 5, 0.85) 100%
   );
+
+  --ease-calm: cubic-bezier(0.25, 1, 0.5, 1);
+  --dur-quick: 260ms;
+  --dur-card: 550ms;
+  --dur-photo: 1000ms;
 }
 
-/* ---------- 2. Základné štýly ---------- */
+
+/* Basic Styles */
 *,
 *::before,
 *::after {
@@ -128,7 +112,7 @@ p {
   margin: 0;
 }
 
-/* Krátky horný popisek nad nadpisom */
+/* Short caption above the headline (eyebrow) */
 .eyebrow {
   font-size: 0.72rem;
   font-weight: 600;
@@ -161,14 +145,14 @@ p {
   font-size: 2.4rem;
 }
 
-/* Ikony Lucide */
+/* Lucide Icons */
 svg.lucide {
   width: 1.1em;
   height: 1.1em;
   flex-shrink: 0;
 }
 
-/* ---------- 3. Mriežka a kontajnery ---------- */
+/* Containers, sections, grid */
 .container {
   width: 100%;
   max-width: var(--container);
@@ -252,14 +236,30 @@ svg.lucide {
 }
 
 .mt-1 { margin-top: 0.5rem; }
+
 .mt-2 { margin-top: 1rem; }
+
 .mt-3 { margin-top: 1.5rem; }
+
 .mt-4 { margin-top: 2.5rem; }
+
 .mt-5 { margin-top: 3.5rem; }
 
-/* ---------- 4. Tlačidlá ----------
-   Varianty: btn--gold, btn--primary, btn--outline, btn--light, btn--ghost
-   Veľkosti: btn--sm, btn--lg, btn--block */
+
+/* "Reviews" and "Contacts" (.side-layout) */
+.side-layout {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 3rem;
+}
+
+.side-layout > aside {
+  position: sticky;
+  top: 6rem;
+  align-self: start;
+}
+
+/* Buttons and links */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -358,7 +358,210 @@ svg.lucide {
   color: var(--gold);
 }
 
-/* ---------- 5. Hlavička a mobilné menu ---------- */
+.btn--forest {
+  background: rgba(9, 29, 21, 0.9);
+  color: var(--gold);
+  border: 1px solid rgba(207, 163, 84, 0.45);
+  box-shadow: var(--shadow);
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.btn--forest:hover {
+  background: #0f2c20eb;
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.btn--forest svg,
+.btn--forest .lucide {
+  color: var(--gold);
+}
+
+
+/* Fields and checkboxes */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field > span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+}
+
+.field > span svg {
+  color: var(--gold);
+}
+
+.field--wide {
+  grid-column: 1 / -1;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--input);
+  border-radius: 0.5rem;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+  border-color: var(--gold);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.form-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.checkbox input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.15rem;
+  accent-color: var(--primary);
+}
+
+.form-card {
+  padding: 2.5rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+/* Form (reviews) */
+.form-dark {
+  padding: 1.75rem;
+  border-radius: var(--radius);
+  background: var(--forest);
+  color: var(--forest-text);
+  box-shadow: var(--shadow);
+}
+
+.form-dark form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.form-dark .field > span {
+  color: var(--forest-muted);
+}
+
+.form-dark input,
+.form-dark textarea {
+  border-color: rgba(245, 238, 224, 0.2);
+  background: rgba(245, 238, 224, 0.05);
+  color: var(--forest-text);
+}
+
+.alert {
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.alert--error {
+  background: rgba(204, 40, 39, 0.12);
+  color: var(--danger);
+}
+
+.summary .alert--error,
+.form-dark .alert--error {
+  margin-top: 1rem;
+  background: rgba(204, 40, 39, 0.3);
+  color: var(--forest-text);
+}
+
+.alert--info {
+  background: var(--secondary);
+}
+
+/* Message: alert, success */
+.success-box {
+  padding: 2rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+  text-align: center;
+}
+
+.success-box > svg {
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto 1rem;
+  color: var(--success);
+}
+
+.success-inline {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  font-size: 1.05rem;
+}
+
+.success-inline svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--success);
+}
+
+.form-dark .success-inline svg {
+  color: var(--gold);
+}
+
+@media (max-width: 640px) {
+  .form-card {
+    padding: 1.5rem;
+  }
+}
+
+
+/* Header and navigation */
 .site-header {
   position: fixed;
   inset: 0 0 auto 0;
@@ -514,7 +717,8 @@ svg.lucide {
   height: 1.6rem;
 }
 
-/* Mobilné menu */
+
+/* Mobile menu */
 .mobile-menu {
   position: fixed;
   inset: 0 0 0 auto;
@@ -575,7 +779,70 @@ svg.lucide {
   font-size: 0.9rem !important;
 }
 
-/* ---------- 6. Sekcia Hero ---------- */
+/* Header and navigation animations */
+.site-header {
+  transition:
+    background-color 360ms var(--ease-calm),
+    border-color 360ms var(--ease-calm),
+    backdrop-filter 360ms var(--ease-calm),
+    box-shadow 360ms var(--ease-calm);
+}
+
+.site-header nav a,
+.nav-link {
+  position: relative;
+  transition:
+    color var(--dur-quick) var(--ease-calm),
+    opacity var(--dur-quick) var(--ease-calm);
+}
+
+.site-header nav a::after,
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms var(--ease-calm);
+}
+
+.site-header nav a:hover::after,
+.site-header nav a.is-active::after,
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+@media (max-width: 1280px) {
+  .nav {
+    display: flex;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .nav,
+  .header-phone {
+    display: none;
+  }
+  .menu-toggle {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-actions .lang-switch,
+  .header-actions .btn {
+    display: none;
+  }
+}
+
+/* == 7. Hero-блоки (головна та внутрішні сторінки) =========================== */
+/* Section Hero */
 .hero,
 .page-hero {
   position: relative;
@@ -663,7 +930,771 @@ svg.lucide {
   color: rgba(245, 238, 224, 0.85);
 }
 
-/* ---------- 7. Vyhľadávanie termínov na úvodnej stránke ---------- */
+.hero .eyebrow,
+.page-hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hero .eyebrow::before,
+.page-hero .eyebrow::before {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 1.5rem;
+  }
+}
+
+/* Calendar (Flatpickr) */
+.flatpickr-calendar {
+  box-sizing: border-box;
+  width: auto;
+  min-width: calc(307.875px + 1rem);
+  background: rgba(9, 29, 21, 0.97);
+  border: 1px solid rgba(207, 163, 84, 0.45);
+  border-radius: var(--radius, 0.75rem);
+  box-shadow: var(--shadow);
+  font-family: inherit;
+  color: var(--forest-text);
+  padding: 0.5rem;
+  backdrop-filter: blur(10px);
+}
+
+.flatpickr-calendar *,
+.flatpickr-calendar *::before,
+.flatpickr-calendar *::after {
+  box-sizing: border-box;
+}
+
+.flatpickr-rContainer,
+.flatpickr-days,
+.dayContainer {
+  width: 307.875px !important;
+  min-width: 307.875px !important;
+  max-width: 307.875px !important;
+  margin: 0 auto;
+}
+
+.flatpickr-weekdays {
+  width: 307.875px !important;
+  margin: 0 auto;
+}
+
+.flatpickr-calendar.arrowTop::before,
+.flatpickr-calendar.arrowTop::after,
+.flatpickr-calendar.arrowBottom::before,
+.flatpickr-calendar.arrowBottom::after {
+  display: none;
+}
+
+.flatpickr-months .flatpickr-month,
+.flatpickr-current-month .flatpickr-monthDropdown-months,
+.flatpickr-current-month input.cur-year {
+  color: var(--forest-text);
+  fill: var(--forest-text);
+  font-weight: 600;
+}
+
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold, #cfa354);
+  fill: var(--gold, #cfa354);
+  opacity: 0.9;
+  border-radius: 0.375rem;
+}
+
+.flatpickr-months .flatpickr-prev-month:hover,
+.flatpickr-months .flatpickr-next-month:hover {
+  opacity: 1;
+  background: rgba(207, 163, 84, 0.16);
+  color: var(--gold, #cfa354);
+  fill: var(--gold, #cfa354);
+}
+
+.flatpickr-months .flatpickr-prev-month svg,
+.flatpickr-months .flatpickr-next-month svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+span.flatpickr-weekday {
+  color: rgba(207, 163, 84, 0.85);
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.flatpickr-day {
+  max-width: 43.96px;
+  flex-basis: 14.2857%;
+  color: var(--forest-text);
+  border-radius: 0.375rem;
+  font-weight: 500;
+}
+
+.flatpickr-day:hover,
+.flatpickr-day:focus {
+  background: rgba(207, 163, 84, 0.18);
+  border-color: rgba(207, 163, 84, 0.4);
+  color: var(--forest-text);
+}
+
+.flatpickr-day.today {
+  border-color: var(--gold, #cfa354);
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange,
+.flatpickr-day.selected:hover,
+.flatpickr-day.startRange:hover,
+.flatpickr-day.endRange:hover {
+  background: var(--gold, #cfa354);
+  border-color: var(--gold, #cfa354);
+  color: #091d15;
+  font-weight: 600;
+}
+
+.flatpickr-day.inRange {
+  background: rgba(207, 163, 84, 0.16);
+  border-color: transparent;
+  box-shadow:
+    -5px 0 0 rgba(207, 163, 84, 0.16),
+    5px 0 0 rgba(207, 163, 84, 0.16);
+}
+
+.flatpickr-day.flatpickr-disabled,
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+  color: rgba(245, 238, 224, 0.28);
+}
+
+/* Basic card (.card) */
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 1.75rem;
+}
+
+/* Room card (.room-card) */
+.room-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: transform 0.3s;
+}
+
+.room-card:hover {
+  transform: translateY(-4px);
+}
+
+.room-card__photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.room-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s;
+}
+
+.room-card:hover .room-card__photo img {
+  transform: scale(1.05);
+}
+
+.room-card__price {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(9, 29, 21, 0.85);
+  color: var(--forest-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.room-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.room-card__body p {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.room-card__meta {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  font-size: 0.75rem;
+  color: var(--muted-text);
+}
+
+.room-card__meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.room-card__meta svg {
+  color: var(--gold);
+}
+
+/* Photo Card (.exp-card) */
+.exp-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius);
+  color: var(--forest-text);
+}
+
+.exp-card img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s;
+}
+
+.exp-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hero-overlay);
+}
+
+.exp-card:hover img {
+  transform: scale(1.05);
+}
+
+.exp-card__body {
+  padding: 1.75rem;
+}
+
+.exp-card__body p {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+
+.exp-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--gold);
+}
+
+/* Package card (.package-card) */
+.package-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(245, 238, 224, 0.1);
+  border-radius: var(--radius);
+  background: rgba(245, 238, 224, 0.05);
+}
+
+.package-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.package-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.package-card__body h3 {
+  font-size: 1.6rem;
+}
+
+.package-card__body p {
+  flex: 1;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--forest-muted);
+}
+
+.package-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.package-card__foot .price {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--gold);
+}
+
+.package-card__foot a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Review card (.review-card) */
+.review-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.review-card blockquote {
+  flex: 1;
+  margin: 1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.review-card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.review-card figcaption img {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.review-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--muted-text);
+}
+
+/* Rating stars (.stars) */
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--gold);
+}
+
+.stars svg {
+  width: 1rem;
+  height: 1rem;
+  opacity: 0.3;
+}
+
+.stars svg.is-on {
+  opacity: 1;
+  fill: currentColor;
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 1rem;
+  color: var(--gold);
+}
+
+.stars svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+/* Icons and lists */
+.feature-card p {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted-text);
+}
+
+.feature-card h3 {
+  margin-top: 1.25rem;
+}
+
+.icon-circle {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: rgba(207, 163, 84, 0.15);
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.icon-circle svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.icon-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.icon-list li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 0.6rem;
+  background: var(--card);
+}
+
+.icon-list li > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.icon-list .icon-circle {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.check-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.check-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.check-list svg {
+  color: var(--gold);
+}
+
+/* CTA block and a row of buttons */
+.cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--forest-text);
+  text-align: center;
+}
+
+.cta > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(9, 29, 21, 0.8);
+}
+
+.cta .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 56rem;
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+.cta h2 {
+  font-size: clamp(2.4rem, 5vw, 3.75rem);
+}
+
+.cta p {
+  margin-top: 1.25rem;
+  max-width: 36rem;
+  opacity: 0.85;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+}
+
+.cta .btn-row {
+  justify-content: center;
+}
+
+/* Badges, spinner, toast */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.badge--gold {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--gold-text);
+}
+
+.badge--gold svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: currentColor;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.status--pending {
+  color: var(--warning);
+}
+
+.status--confirmed {
+  color: var(--success);
+}
+
+.status--cancelled {
+  color: var(--danger);
+}
+
+.spinner {
+  display: none;
+  width: 2rem;
+  height: 2rem;
+  margin: 2rem 0;
+  border: 3px solid rgba(207, 163, 84, 0.25);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.side-layout .spinner {
+  display: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 100;
+  transform: translateX(-50%);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--forest);
+  color: var(--forest-text);
+  box-shadow: var(--shadow);
+  font-size: 0.875rem;
+}
+
+.toast--error {
+  background: var(--danger);
+}
+
+/* Card and photo animations */
+.room-card,
+.review-card,
+.card,
+.package-card {
+  transition:
+    transform var(--dur-card) var(--ease-calm),
+    box-shadow var(--dur-card) var(--ease-calm),
+    border-color var(--dur-card) var(--ease-calm);
+}
+
+.room-card:hover,
+.review-card:hover,
+.card:hover,
+.package-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(9, 29, 21, 0.12);
+}
+
+.room-card__photo img,
+.exp-card img,
+.package-card img,
+.intro-photo img {
+  transition: transform var(--dur-photo) var(--ease-calm);
+}
+
+.room-card:hover .room-card__photo img,
+.exp-card:hover img,
+.package-card:hover img,
+.intro-photo:hover img {
+  transform: scale(1.03);
+}
+
+/* Footer */
+.site-footer {
+  background: var(--forest);
+  color: var(--forest-text);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.site-footer p,
+.site-footer ul {
+  color: var(--forest-muted);
+  font-size: 0.9rem;
+}
+
+.site-footer h3 {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.site-footer ul {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.site-footer li {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.site-footer li svg {
+  margin-top: 0.2rem;
+  color: var(--gold);
+}
+
+.site-footer a:hover {
+  color: var(--gold);
+}
+
+.socials {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgba(245, 238, 224, 0.2);
+  border-radius: 50%;
+}
+
+.socials a:hover {
+  border-color: var(--gold);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(245, 238, 224, 0.1);
+}
+
+.footer-bottom .container {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  font-size: 0.75rem;
+  color: var(--forest-muted);
+}
+
+@media (max-width: 640px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-bottom .container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Hero — index.html */
+
+/* Term search bar (.staybar) */
 .staybar {
   position: relative;
   z-index: 5;
@@ -901,142 +1932,8 @@ svg.lucide {
   height: 0;
 }
 
-/* ===== Custom Calendar (Flatpickr) ===== */
-.flatpickr-calendar {
-  box-sizing: border-box;
-  width: auto;
-  min-width: calc(307.875px + 1rem);
-  background: rgba(9, 29, 21, 0.97);
-  border: 1px solid rgba(207, 163, 84, 0.45);
-  border-radius: var(--radius, 0.75rem);
-  box-shadow: var(--shadow);
-  font-family: inherit;
-  color: var(--forest-text);
-  padding: 0.5rem;
-  backdrop-filter: blur(10px);
-}
 
-.flatpickr-calendar *,
-.flatpickr-calendar *::before,
-.flatpickr-calendar *::after {
-  box-sizing: border-box;
-}
-
-.flatpickr-rContainer,
-.flatpickr-days,
-.dayContainer {
-  width: 307.875px !important;
-  min-width: 307.875px !important;
-  max-width: 307.875px !important;
-  margin: 0 auto;
-}
-
-.flatpickr-weekdays {
-  width: 307.875px !important;
-  margin: 0 auto;
-}
-
-.flatpickr-calendar.arrowTop::before,
-.flatpickr-calendar.arrowTop::after,
-.flatpickr-calendar.arrowBottom::before,
-.flatpickr-calendar.arrowBottom::after {
-  display: none;
-}
-
-.flatpickr-months .flatpickr-month,
-.flatpickr-current-month .flatpickr-monthDropdown-months,
-.flatpickr-current-month input.cur-year {
-  color: var(--forest-text);
-  fill: var(--forest-text);
-  font-weight: 600;
-}
-
-.flatpickr-months .flatpickr-prev-month,
-.flatpickr-months .flatpickr-next-month {
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  color: var(--gold, #cfa354);
-  fill: var(--gold, #cfa354);
-  opacity: 0.9;
-  border-radius: 0.375rem;
-}
-
-.flatpickr-months .flatpickr-prev-month:hover,
-.flatpickr-months .flatpickr-next-month:hover {
-  opacity: 1;
-  background: rgba(207, 163, 84, 0.16);
-  color: var(--gold, #cfa354);
-  fill: var(--gold, #cfa354);
-}
-
-.flatpickr-months .flatpickr-prev-month svg,
-.flatpickr-months .flatpickr-next-month svg {
-  width: 12px;
-  height: 12px;
-  fill: currentColor;
-}
-
-span.flatpickr-weekday {
-  color: rgba(207, 163, 84, 0.85);
-  font-weight: 600;
-  font-size: 0.78rem;
-}
-
-.flatpickr-day {
-  max-width: 43.96px;
-  flex-basis: 14.2857%;
-  color: var(--forest-text);
-  border-radius: 0.375rem;
-  font-weight: 500;
-}
-
-.flatpickr-day:hover,
-.flatpickr-day:focus {
-  background: rgba(207, 163, 84, 0.18);
-  border-color: rgba(207, 163, 84, 0.4);
-  color: var(--forest-text);
-}
-
-.flatpickr-day.today {
-  border-color: var(--gold, #cfa354);
-}
-
-.flatpickr-day.selected,
-.flatpickr-day.startRange,
-.flatpickr-day.endRange,
-.flatpickr-day.selected:hover,
-.flatpickr-day.startRange:hover,
-.flatpickr-day.endRange:hover {
-  background: var(--gold, #cfa354);
-  border-color: var(--gold, #cfa354);
-  color: #091d15;
-  font-weight: 600;
-}
-
-.flatpickr-day.inRange {
-  background: rgba(207, 163, 84, 0.16);
-  border-color: transparent;
-  box-shadow:
-    -5px 0 0 rgba(207, 163, 84, 0.16),
-    5px 0 0 rgba(207, 163, 84, 0.16);
-}
-
-.flatpickr-day.flatpickr-disabled,
-.flatpickr-day.prevMonthDay,
-.flatpickr-day.nextMonthDay {
-  color: rgba(245, 238, 224, 0.28);
-}
-
-/* ---------- 8. Cards ---------- */
-.card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--card);
-  padding: 1.75rem;
-}
-
-/* 8.1 Home */
+/* Section O nas: photos, rating, statistics */
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -1148,577 +2045,43 @@ span.flatpickr-weekday {
   color: var(--muted-text);
 }
 
-/* 8.2 Room Card */
-.room-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--card);
-  box-shadow: var(--shadow);
-  transition: transform 0.3s;
-}
-
-.room-card:hover {
-  transform: translateY(-4px);
-}
-
-.room-card__photo {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-}
-
-.room-card__photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.7s;
-}
-
-.room-card:hover .room-card__photo img {
-  transform: scale(1.05);
-}
-
-.room-card__price {
-  position: absolute;
-  left: 1rem;
-  top: 1rem;
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  background: rgba(9, 29, 21, 0.85);
-  color: var(--forest-text);
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.room-card__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 1.5rem;
-}
-
-.room-card__body p {
-  margin-top: 0.5rem;
-  font-size: 0.875rem;
-  color: var(--muted-text);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.room-card__meta {
-  display: flex;
-  gap: 1.25rem;
-  margin-top: auto;
-  padding-top: 1.25rem;
-  font-size: 0.75rem;
-  color: var(--muted-text);
-}
-
-.room-card__meta span {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.room-card__meta svg {
-  color: var(--gold);
-}
-
-.btn--forest {
-  background: rgba(9, 29, 21, 0.9);
-  color: var(--gold);
-  border: 1px solid rgba(207, 163, 84, 0.45);
-  box-shadow: var(--shadow);
-  transition:
-    background 0.2s,
-    border-color 0.2s,
-    transform 0.2s;
-}
-
-.btn--forest:hover {
-  background: #0f2c20eb;
-  border-color: var(--gold);
-  color: var(--gold);
-  transform: translateY(-1px);
-}
-
-.btn--forest svg,
-.btn--forest .lucide {
-  color: var(--gold);
-}
-
-/* 8.3 Card (photo spanning the entire block) */
-.exp-card {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: flex-end;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  border-radius: var(--radius);
-  color: var(--forest-text);
-}
-
-.exp-card img {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.7s;
-}
-
-.exp-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--hero-overlay);
-}
-
-.exp-card:hover img {
-  transform: scale(1.05);
-}
-
-.exp-card__body {
-  padding: 1.75rem;
-}
-
-.exp-card__body p {
-  margin-top: 0.5rem;
-  font-size: 0.875rem;
-  opacity: 0.85;
-}
-
-.exp-card__more {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
-  font-size: 0.875rem;
-  color: var(--gold);
-}
-
-/* 8.4 Package card (on a dark background) */
-.package-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid rgba(245, 238, 224, 0.1);
-  border-radius: var(--radius);
-  background: rgba(245, 238, 224, 0.05);
-}
-
-.package-card img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-}
-
-.package-card__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 1.5rem;
-}
-
-.package-card__body h3 {
-  font-size: 1.6rem;
-}
-
-.package-card__body p {
-  flex: 1;
-  margin-top: 0.5rem;
-  font-size: 0.875rem;
-  color: var(--forest-muted);
-}
-
-.package-card__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1.25rem;
-  font-size: 0.875rem;
-}
-
-.package-card__foot .price {
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  color: var(--gold);
-}
-
-.package-card__foot a:hover {
-  color: var(--gold);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-/* 8.5 Feedback Card */
-.review-card {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-}
-
-.review-card blockquote {
-  flex: 1;
-  margin: 1rem 0 0;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  line-height: 1.3;
-}
-
-.review-card figcaption {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.review-card figcaption img {
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.review-card__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.75rem;
-  color: var(--muted-text);
-}
-
-/* 8.6 Little Stars */
-.stars {
-  display: inline-flex;
-  gap: 2px;
-  color: var(--gold);
-}
-
-.stars svg {
-  width: 1rem;
-  height: 1rem;
-  opacity: 0.3;
-}
-
-.stars svg.is-on {
-  opacity: 1;
-  fill: currentColor;
-}
-
-/* 8.7 Wellness, «V cene pobytu» */
-.feature-card p {
-  margin-top: 0.5rem;
-  font-size: 0.875rem;
-  color: var(--muted-text);
-}
-
-.feature-card h3 {
-  margin-top: 1.25rem;
-}
-
-.icon-circle {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  background: rgba(207, 163, 84, 0.15);
-  color: var(--gold);
-  flex-shrink: 0;
-}
-
-.icon-circle svg {
-  width: 1.4rem;
-  height: 1.4rem;
-}
-
-.icon-list {
-  list-style: none;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 1rem;
-}
-
-.icon-list li {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem;
-  border-radius: 0.6rem;
-  background: var(--card);
-}
-
-.icon-list li > span:last-child {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.icon-list .icon-circle {
-  width: 2.5rem;
-  height: 2.5rem;
-}
-
-.check-list {
-  list-style: none;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-  font-size: 0.875rem;
-}
-
-.check-list li {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.check-list svg {
-  color: var(--gold);
-}
-
-/* 8.8 CTA at the bottom of the main page */
-.cta {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  color: var(--forest-text);
-  text-align: center;
-}
-
-.cta > img {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.cta::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: rgba(9, 29, 21, 0.8);
-}
-
-.cta .container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 56rem;
-  padding-top: 6rem;
-  padding-bottom: 6rem;
-}
-
-.cta h2 {
-  font-size: clamp(2.4rem, 5vw, 3.75rem);
-}
-
-.cta p {
-  margin-top: 1.25rem;
-  max-width: 36rem;
-  opacity: 0.85;
-}
-
-.btn-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 2.25rem;
-}
-
-.cta .btn-row {
-  justify-content: center;
-}
-
-/* ---------- 9. Forms ----------
-  <label class="field"><span>Field name</span><input ...></label> */
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.field > span {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted-text);
-}
-
-.field > span svg {
-  color: var(--gold);
-}
-
-.field--wide {
-  grid-column: 1 / -1;
-}
-
-input[type="text"],
-input[type="email"],
-input[type="tel"],
-input[type="date"],
-input[type="number"],
-input[type="password"],
-select,
-textarea {
-  width: 100%;
-  min-height: 2.5rem;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--input);
-  border-radius: 0.5rem;
-  background: var(--card);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.9rem;
-}
-
-textarea {
-  resize: vertical;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-  outline: 2px solid var(--gold);
-  outline-offset: 1px;
-  border-color: var(--gold);
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-}
-
-.form-grid--3 {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.checkbox {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
-  font-size: 0.875rem;
-}
-
-.checkbox input {
-  width: 1.1rem;
-  height: 1.1rem;
-  margin-top: 0.15rem;
-  accent-color: var(--primary);
-}
-
-.form-card {
-  padding: 2.5rem;
-  border-radius: var(--radius);
-  background: var(--card);
-  box-shadow: var(--shadow);
-  color: var(--text);
-}
-
-/* Form on a dark background (feedback) */
-.form-dark {
-  padding: 1.75rem;
-  border-radius: var(--radius);
-  background: var(--forest);
-  color: var(--forest-text);
-  box-shadow: var(--shadow);
-}
-
-.form-dark form {
-  display: grid;
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.form-dark .field > span {
-  color: var(--forest-muted);
-}
-
-.form-dark input,
-.form-dark textarea {
-  border-color: rgba(245, 238, 224, 0.2);
-  background: rgba(245, 238, 224, 0.05);
-  color: var(--forest-text);
-}
-
-.alert {
-  padding: 0.75rem;
-  border-radius: 0.5rem;
-  font-size: 0.875rem;
-}
-
-.alert--error {
-  background: rgba(204, 40, 39, 0.12);
-  color: var(--danger);
-}
-
-.summary .alert--error,
-.form-dark .alert--error {
-  margin-top: 1rem;
-  background: rgba(204, 40, 39, 0.3);
-  color: var(--forest-text);
-}
-
-.alert--info {
-  background: var(--secondary);
-}
-
-.success-box {
-  padding: 2rem;
-  border-radius: var(--radius);
-  background: var(--card);
-  color: var(--text);
-  text-align: center;
-}
-
-.success-box > svg {
-  width: 3rem;
-  height: 3rem;
-  margin: 0 auto 1rem;
-  color: var(--success);
-}
-
-.success-inline {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-  font-size: 1.05rem;
-}
-
-.success-inline svg {
-  width: 1.5rem;
-  height: 1.5rem;
-  color: var(--success);
-}
-
-.form-dark .success-inline svg {
-  color: var(--gold);
-}
-
-/* ---------- 10. Stránka «Izby» ---------- */
+@media (max-width: 1024px) {
+  .intro-photo {
+    max-width: 100%;
+  }
+  .staybar {
+    max-width: 21rem;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 900px) {
+  .intro-photo img {
+    max-height: 24rem;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .staybar {
+    max-width: 21rem;
+    padding: 0.8rem;
+  }
+  .staybar__fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .intro-photo img {
+    max-height: 17.5rem;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+
+/* Rooms — izby.html */
+/* List of rooms (.room-row) */
 .room-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1769,7 +2132,7 @@ textarea:focus {
   margin-bottom: 0.65rem;
 }
 
-/* Stránka s izbami: karty izieb (.room-row) a balíčky (.package-row) */
+/* Animation of .room-row and .package-row cards */
 [data-page="rooms"] .room-row > img,
 [data-page="rooms"] .package-row > img {
   display: block;
@@ -1795,8 +2158,7 @@ textarea:focus {
   box-shadow: 0 12px 28px rgba(18, 36, 26, 0.12);
 }
 
-
-/* Section Špeciálne balíčky */
+/* Special packages (.package-row) */
 .package-row {
   display: flex;
   overflow: hidden;
@@ -1838,8 +2200,7 @@ textarea:focus {
   color: var(--primary);
 }
 
-/* Section Akordeón */
-/* Často kladené otázky - Akordeón> (otvorí sa bez JavaScriptu) */
+/* FAQ Accordion */
 .faq {
   margin-top: 2.5rem;
 }
@@ -1927,7 +2288,6 @@ textarea:focus {
   transform: rotate(-135deg);
 }
 
-/* Akordeón v .faq: všetky pruhy sa postupne posúvajú hore pri rolovaní nadol a dole pri rolovaní nahor */
 [data-page="rooms"] .faq details {
   opacity: 0;
   transform: translateY(22px); 
@@ -1940,14 +2300,16 @@ textarea:focus {
     background-color 240ms cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* Pri rolovaní nahor – počiatočná pozícia je hore, aby sa stĺpce posúvali nadol */
 [data-page="rooms"] .faq.is-scroll-up details:not(.is-inview) {
   transform: translateY(-22px);
 }
 
 [data-page="rooms"] .faq details:nth-child(2) { transition-delay: 70ms; }
+
 [data-page="rooms"] .faq details:nth-child(3) { transition-delay: 140ms; }
+
 [data-page="rooms"] .faq details:nth-child(4) { transition-delay: 210ms; }
+
 [data-page="rooms"] .faq details:nth-child(5) { transition-delay: 280ms; }
 
 [data-page="rooms"] .faq details.is-inview {
@@ -1960,6 +2322,18 @@ textarea:focus {
   transition-delay: 0ms;
 }
 
+@media (max-width: 1024px) {
+  .room-row:nth-child(even) > img {
+    order: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .package-row img {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-page="rooms"] .faq details {
     opacity: 1 !important;
@@ -1969,7 +2343,9 @@ textarea:focus {
 }
 
 
-/* ---------- 11. Page «Rezervácia» ---------- */
+/* Booking — rezervacia.html */
+
+/* -- Booking */
 .booking-layout {
   display: grid;
   grid-template-columns: 1fr 380px;
@@ -2021,6 +2397,7 @@ fieldset > .form-grid--3 {
   font-weight: 700;
 }
 
+/* Room Selection (.room-option) */
 .room-options {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2099,6 +2476,7 @@ fieldset > .form-grid--3 {
   color: var(--danger);
 }
 
+/* Booking Summary and "Done" Screen */
 .summary {
   position: sticky;
   top: 6rem;
@@ -2226,6 +2604,7 @@ fieldset > .form-grid--3 {
   justify-content: center;
 }
 
+/* Date and guest fields */
 .booking-layout input.flatpickr-input[type="text"] {
   width: 100%;
   padding-right: 2.2rem;
@@ -2399,7 +2778,7 @@ fieldset > .form-grid--3 {
   flex-shrink: 0;
 }
 
-/* Jeden zlatý akcent pre celý formulár na stránke rezervácie*/
+/* Zlatý akcent pre celý formulár na rezervačnej stránke */
 .booking-layout input:not([type="checkbox"]):not([type="radio"]),
 .booking-layout select,
 .booking-layout textarea,
@@ -2411,13 +2790,13 @@ fieldset > .form-grid--3 {
     background-color 240ms cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* Horné polia výberu (dátumy a hostia) – mierne tučnejšie písmo */
+/* Top selection fields (dates and guests) */
 .booking-layout input.flatpickr-input[type="text"],
 .booking-guests__trigger {
   font-weight: 600;
 }
 
-/* Dolné vstupné polia (kontakty, poznámky) – pohodlné písmo na písanie */
+/* Bottom input fields (contacts, note) */
 .booking-layout input[type="text"]:not(.flatpickr-input),
 .booking-layout input[type="email"],
 .booking-layout input[type="tel"],
@@ -2425,7 +2804,7 @@ fieldset > .form-grid--3 {
   font-weight: 500;
 }
 
-/* Reaction when hovering the cursor over any form field */
+/* Reaction to cursor hover */
 .booking-layout input:not([type="checkbox"]):not([type="radio"]):hover,
 .booking-layout select:hover,
 .booking-layout textarea:hover,
@@ -2435,7 +2814,7 @@ fieldset > .form-grid--3 {
   box-shadow: 0 0 0 3px rgba(207, 163, 84, 0.16);
 }
 
-/* Reakcia na kliknutie/zaostrenie */
+/* Reaction to click/focus */
 .booking-layout input:not([type="checkbox"]):not([type="radio"]):focus,
 .booking-layout select:focus,
 .booking-layout textarea:focus,
@@ -2447,16 +2826,62 @@ fieldset > .form-grid--3 {
   box-shadow: 0 0 0 3px rgba(207, 163, 84, 0.24);
 }
 
+/* Room type animations */
+.room-option {
+  overflow: hidden;
+  transition:
+    transform 450ms cubic-bezier(0.25, 1, 0.5, 1),
+    border-color 260ms cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 450ms cubic-bezier(0.25, 1, 0.5, 1);
+}
 
+.room-option img {
+  transition: transform 900ms cubic-bezier(0.25, 1, 0.5, 1);
+}
 
-/* ---------- 12. Page «Reštaurácia» ---------- */
+.room-option:hover:not(:disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(9, 29, 21, 0.16);
+}
+
+.room-option:hover:not(:disabled) img {
+  transform: scale(1.05);
+}
+
+.room-option:active:not(:disabled) {
+  transform: translateY(-1px) scale(0.992);
+}
+
+.room-option:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-option,
+  .room-option img {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Reštaurácia — restauracia.html */
+
+/* Informačné bloky (.rest-meta-*) */
 .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
 .photo-pair img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); }
+
 .photo-pair img:last-child { margin-top: 2.5rem; }
+
 .info-row { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; font-size: 0.875rem; }
+
 .info-row > * { display: flex; align-items: center; gap: 0.5rem; }
+
 .info-row a:hover { color: var(--gold); }
+
 .info-row svg { color: var(--gold); }
+
 .rest-meta-box {
   background: #ffffff;
   border: 1px solid rgba(22, 41, 32, 0.06);
@@ -2529,6 +2954,7 @@ fieldset > .form-grid--3 {
   color: var(--gold, #cfa354);
 }
 
+/* Formulár na rezerváciu stola */
 #table-form .form-grid--3 {
   align-items: end;
 }
@@ -2654,6 +3080,7 @@ fieldset > .form-grid--3 {
   cursor: not-allowed;
 }
 
+/* Filtre a menu */
 .chips { 
   display: flex; 
   flex-wrap: wrap; 
@@ -2732,7 +3159,7 @@ fieldset > .form-grid--3 {
   color: var(--muted-text); 
 }
 
-/* Fotografie v bloku .photo-pair na stránke Reštaurácia */
+/* Foto páru (.photo-pair) */
 [data-page="restaurant"] .photo-pair .rest-photo-frame {
   overflow: hidden;
   border-radius: var(--radius);
@@ -2753,14 +3180,7 @@ fieldset > .form-grid--3 {
   transform: scale(1.035);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-page="restaurant"] .photo-pair .rest-photo-frame img {
-    transition: none !important;
-    transform: none !important;
-  }
-}
-
-/* Reaction on hover */
+/* Reakcia na kurzor myši (tvar tabuľky) */
 [data-page="restaurant"]
   #table-form
   input:not([type="checkbox"]):not([type="radio"]):hover,
@@ -2773,8 +3193,23 @@ fieldset > .form-grid--3 {
   box-shadow: 0 0 0 3px rgba(207, 163, 84, 0.16);
 }
 
+@media (max-width: 600px) {
+  .rest-meta-grid,
+  .rest-meta-contact {
+    grid-template-columns: 1fr;
+  }
+}
 
-/* Veľká fotografia na stránke o wellnesse */
+@media (prefers-reduced-motion: reduce) {
+  [data-page="restaurant"] .photo-pair .rest-photo-frame img {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+
+/* Wellness — wellness.html */
+
 .wellness-media {
   overflow: hidden;
   border-radius: var(--radius);
@@ -2796,18 +3231,8 @@ fieldset > .form-grid--3 {
   transform: scale(1.035);
 }
 
-/* ---------- 13. «Recenzie», «Kontakt» ---------- */
-.side-layout {
-  display: grid;
-  grid-template-columns: 1fr 400px;
-  gap: 3rem;
-}
 
-.side-layout > aside {
-  position: sticky;
-  top: 6rem;
-  align-self: start;
-}
+/* Recenzie — recenzie.html */
 
 .rating-hero {
   display: flex;
@@ -2827,21 +3252,6 @@ fieldset > .form-grid--3 {
 .rating-hero small {
   display: block;
   opacity: 0.8;
-}
-
-.stars {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  min-height: 1rem;
-  color: var(--gold);
-}
-
-.stars svg {
-  display: block;
-  width: 1rem;
-  height: 1rem;
-  flex-shrink: 0;
 }
 
 .star-picker {
@@ -2882,23 +3292,7 @@ fieldset > .form-grid--3 {
   height: 1em;
 }
 
-.hero .eyebrow,
-.page-hero .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.85rem;
-}
-
-.hero .eyebrow::before,
-.page-hero .eyebrow::before {
-  content: "";
-  width: 2.25rem;
-  height: 1px;
-  background: currentColor;
-  flex-shrink: 0;
-}
-
-/* Zlaté zvýraznenie pre tmavý formulár recenzie (.form-dark / #review-form) */
+/* Zlatý akcent pre tmavý formulár na recenziu (.form-dark / #review-form) */
 [data-page="reviews"] .form-dark .field input,
 [data-page="reviews"] .form-dark .field textarea,
 [data-page="reviews"] .form-dark .star-picker button {
@@ -2924,7 +3318,7 @@ fieldset > .form-grid--3 {
   box-shadow: 0 0 0 3px rgba(207, 163, 84, 0.26);
 }
 
-/* Svetlo zlaté zvýraznenie hviezdičiek vo výbere hodnotenia (.star-picker) */
+/* Svetlo zlaté akcentové hviezdičky vo výbere hodnotenia (.star-picker) */
 [data-page="reviews"] .form-dark .star-picker button:hover,
 [data-page="reviews"] .form-dark .star-picker button:focus-visible {
   outline: none;
@@ -2940,6 +3334,8 @@ fieldset > .form-grid--3 {
     transition: none !important;
   }
 }
+
+/* Kontakty — kontakt.html */
 
 .contact-tiles {
   list-style: none;
@@ -3013,7 +3409,7 @@ fieldset > .form-grid--3 {
   border-radius: var(--radius);
 }
 
-/* Zlaté zvýraznenie pre formulár na stránke Kontakt (.form-card / #contact-form) */
+/* Zlatý akcent pre formulár na stránke „Kontakt“ (.form-card / #contact-form) */
 [data-page="contact"] .form-card .field input,
 [data-page="contact"] .form-card .field select,
 [data-page="contact"] .form-card .field textarea {
@@ -3042,177 +3438,9 @@ fieldset > .form-grid--3 {
   box-shadow: 0 0 0 3px rgba(207, 163, 84, 0.24);
 }
 
-/* ---------- 14. Pätička (rovnaká na všetkých stránkach) ---------- */
-.site-footer {
-  background: var(--forest);
-  color: var(--forest-text);
-}
 
-.footer-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 3rem;
-  padding-top: 4rem;
-  padding-bottom: 4rem;
-}
+/* Adaptívne: spoločné pravidlá pre viacero stránok */
 
-.site-footer p,
-.site-footer ul {
-  color: var(--forest-muted);
-  font-size: 0.9rem;
-}
-
-.site-footer h3 {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.site-footer ul {
-  list-style: none;
-  margin: 1.25rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0.75rem;
-}
-
-.site-footer li {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.site-footer li svg {
-  margin-top: 0.2rem;
-  color: var(--gold);
-}
-
-.site-footer a:hover {
-  color: var(--gold);
-}
-
-.socials {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-}
-
-.socials a {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid rgba(245, 238, 224, 0.2);
-  border-radius: 50%;
-}
-
-.socials a:hover {
-  border-color: var(--gold);
-}
-
-.footer-bottom {
-  border-top: 1px solid rgba(245, 238, 224, 0.1);
-}
-
-.footer-bottom .container {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
-  font-size: 0.75rem;
-  color: var(--forest-muted);
-}
-
-/* ---------- 16. Odznaky, stavy a oznámenia ---------- */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.1rem 0.55rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.badge--gold {
-  border-color: var(--gold);
-  background: var(--gold);
-  color: var(--gold-text);
-}
-
-.badge--gold svg {
-  width: 0.75rem;
-  height: 0.75rem;
-  fill: currentColor;
-}
-
-.status {
-  display: inline-block;
-  margin-top: 0.25rem;
-  padding: 0.1rem 0.55rem;
-  border: 1px solid;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 600;
-}
-
-.status--pending {
-  color: var(--warning);
-}
-
-.status--confirmed {
-  color: var(--success);
-}
-
-.status--cancelled {
-  color: var(--danger);
-}
-
-.spinner {
-  display: none;
-  width: 2rem;
-  height: 2rem;
-  margin: 2rem 0;
-  border: 3px solid rgba(207, 163, 84, 0.25);
-  border-top-color: var(--gold);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-.side-layout .spinner {
-  display: none;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 1.5rem;
-  z-index: 100;
-  transform: translateX(-50%);
-  padding: 0.75rem 1.25rem;
-  border-radius: 0.5rem;
-  background: var(--forest);
-  color: var(--forest-text);
-  box-shadow: var(--shadow);
-  font-size: 0.875rem;
-}
-
-.toast--error {
-  background: var(--danger);
-}
-
-/* ---------- 17. Responzivita a animácie ---------- */
 @media (max-width: 1280px) {
   .container {
     width: 100%;
@@ -3220,63 +3448,21 @@ fieldset > .form-grid--3 {
     margin-inline: auto;
     padding-inline: 1.2rem;
   }
-
-  .nav {
-    display: flex;
-    gap: 1rem;
-  }
 }
 
 @media (max-width: 1024px) {
-  .nav,
-  .header-phone {
-    display: none;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
   .grid-4 {
     grid-template-columns: repeat(2, 1fr);
   }
-
   .split,
   .room-row,
   .booking-layout,
   .side-layout {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .intro-photo {
-    max-width: 100%;
-  }
-
-  .room-row:nth-child(even) > img {
-    order: 0;
-  }
-
   .summary,
   .side-layout > aside {
     position: static;
-  }
-
-  .hero__inner {
-    grid-template-columns: 1fr;
-    align-items: start;
-    gap: 1.5rem;
-  }
-
-  .staybar {
-    max-width: 21rem;
-    justify-self: start;
-  }
-}
-
-@media (max-width: 900px) {
-  .intro-photo img {
-    max-height: 24rem;
-    aspect-ratio: 4 / 3;
   }
 }
 
@@ -3284,7 +3470,6 @@ fieldset > .form-grid--3 {
   .section {
     padding: 4rem 0;
   }
-
   .grid-2,
   .grid-3,
   .grid-4,
@@ -3296,99 +3481,9 @@ fieldset > .form-grid--3 {
   .check-list {
     grid-template-columns: 1fr;
   }
-
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-bottom .container {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .staybar {
-    max-width: 21rem;
-    padding: 0.8rem;
-  }
-
-  .staybar__fields {
-    grid-template-columns: 1fr;
-  }
-
-  .header-actions .lang-switch,
-  .header-actions .btn {
-    display: none;
-  }
-
-  .package-row img {
-    display: none;
-  }
-
-  .form-card {
-    padding: 1.5rem;
-  }
 }
 
-@media (max-width: 600px) {
-  .rest-meta-grid,
-  .rest-meta-contact {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 560px) {
-  .intro-photo img {
-    max-height: 17.5rem;
-    aspect-ratio: 16 / 10;
-  }
-}
-
-/* Animácie */
-:root {
-  --ease-calm: cubic-bezier(0.25, 1, 0.5, 1);
-  --dur-quick: 260ms;
-  --dur-card: 550ms;
-  --dur-photo: 1000ms;
-}
-
-/* Hlavička a navigácia */
-.site-header {
-  transition:
-    background-color 360ms var(--ease-calm),
-    border-color 360ms var(--ease-calm),
-    backdrop-filter 360ms var(--ease-calm),
-    box-shadow 360ms var(--ease-calm);
-}
-
-.site-header nav a,
-.nav-link {
-  position: relative;
-  transition:
-    color var(--dur-quick) var(--ease-calm),
-    opacity var(--dur-quick) var(--ease-calm);
-}
-
-.site-header nav a::after,
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -4px;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 320ms var(--ease-calm);
-}
-
-.site-header nav a:hover::after,
-.site-header nav a.is-active::after,
-.nav-link:hover::after,
-.nav-link.is-active::after {
-  transform: scaleX(1);
-}
-
+/* Globálna vrstva animácií a prechodov */
 .lang-switch button,
 .chip {
   transition:
@@ -3434,83 +3529,12 @@ textarea:focus-visible {
   transform: rotate(180deg);
 }
 
-/* Karty a fotografie */
-.room-card,
-.review-card,
-.card,
-.package-card {
-  transition:
-    transform var(--dur-card) var(--ease-calm),
-    box-shadow var(--dur-card) var(--ease-calm),
-    border-color var(--dur-card) var(--ease-calm);
-}
-
-.room-card:hover,
-.review-card:hover,
-.card:hover,
-.package-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(9, 29, 21, 0.12);
-}
-
-.room-card__photo img,
-.exp-card img,
-.package-card img,
-.intro-photo img {
-  transition: transform var(--dur-photo) var(--ease-calm);
-}
-
-.room-card:hover .room-card__photo img,
-.exp-card:hover img,
-.package-card:hover img,
-.intro-photo:hover img {
-  transform: scale(1.03);
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     transition: none !important;
     animation: none !important;
-    transform: none !important;
-  }
-}
-
-.room-option {
-  overflow: hidden;
-  transition:
-    transform 450ms cubic-bezier(0.25, 1, 0.5, 1),
-    border-color 260ms cubic-bezier(0.25, 1, 0.5, 1),
-    box-shadow 450ms cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.room-option img {
-  transition: transform 900ms cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.room-option:hover:not(:disabled) {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 28px rgba(9, 29, 21, 0.16);
-}
-
-.room-option:hover:not(:disabled) img {
-  transform: scale(1.05);
-}
-
-.room-option:active:not(:disabled) {
-  transform: translateY(-1px) scale(0.992);
-}
-
-.room-option:disabled:hover {
-  transform: none;
-  box-shadow: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .room-option,
-  .room-option img {
-    transition: none !important;
     transform: none !important;
   }
 }

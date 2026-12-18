@@ -1,19 +1,9 @@
-/* =====================================================================
-   reviews.js — stránka „Recenzie“ (recenzie.html)
-1. Zoznam zverejnených recenzií + priemerné hodnotenie
-2. Formulár novej recenzie (hviezdičky 1–5)
-   Nové recenzie sa ukladajú ako „nezverejnené“ — schvaľuje ich správca.
-   ===================================================================== */
+// reviews.js — stránka „Recenzie“ (recenzie.html)
 
 let reviews = [];
 
-async function load() {
-  const { data } = await db
-    .from("reviews")
-    .select("id, author_name, rating, body, created_at")
-    .eq("is_published", true)
-    .order("created_at", { ascending: false });
-  reviews = data || [];
+function load() {
+  reviews = REVIEWS.filter((x) => x.is_published).sort((a, b) => b.created_at.localeCompare(a.created_at));
   render();
 }
 
@@ -65,12 +55,8 @@ document.getElementById("review-form").addEventListener("submit", async (event) 
 
   const button = document.getElementById("r-submit");
   setBusy(button, true);
-  const { error } = await db.from("reviews").insert({ author_name: name, rating, body });
+  saveLocal("reviews", { author_name: name, rating, body, is_published: false });
   setBusy(button, false);
-  if (error) {
-    errorBox.hidden = false;
-    return;
-  }
   document.getElementById("review-form").hidden = true;
   document.getElementById("review-done").hidden = false;
 });

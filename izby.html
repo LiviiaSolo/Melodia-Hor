@@ -20,7 +20,7 @@
 </head>
 <body data-page="rooms">
 
-  <!-- Header -->
+  <!-- Header and navigation -->
   <header class="site-header">
     <div class="container">
       <a href="index.html" class="logo" aria-label="Hotel Melódia Hôr">
@@ -82,7 +82,7 @@
     </section>
 
     <!-- Section Naše izby -->
-    <!-- Zoznam izieb (načítaný z databázy prostredníctvom js/rooms.js; ceny sa spravujú v administračnom paneli -->
+    <!-- Zoznam izieb (vykreslený z js/data.js prostredníctvom js/rooms.js; ceny sa menia v js/data.js -->
     <section class="section">
       <div class="container">
         <div class="section-head">
@@ -135,7 +135,6 @@
     </section>
 
     <!-- Section Akordeón -->
-    <!-- Často kladené otázky -->
     <section class="section" style="padding-bottom: 6rem">
       <div class="container container--narrow">
         <div class="section-head section-head--center">
@@ -153,7 +152,7 @@
     </section>
   </main>
 
-  <!-- Footer (rovnaká na všetkých stránkach) -->
+  <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
@@ -196,9 +195,9 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
   <script src="js/translations.js"></script>
   <script src="js/common.js"></script>
   <script src="js/rooms.js"></script>

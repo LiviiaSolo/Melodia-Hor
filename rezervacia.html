@@ -21,7 +21,7 @@
 </head>
 <body data-page="booking">
   
-  <!-- Header -->
+  <!-- Header and navigation -->
   <header class="site-header">
     <div class="container">
       <a href="index.html" class="logo" aria-label="Hotel Melódia Hôr">
@@ -82,7 +82,7 @@
       </div>
     </section>
 
-    <!-- Rezervačný formulár (všetka logika — js/booking.js) -->
+    <!-- Booking Form (js/booking.js) -->
     <form class="container booking-layout" id="booking-form" novalidate>
       <div class="booking-steps">
 
@@ -122,7 +122,7 @@
         </fieldset>
       </div>
 
-      <!-- Zhrnutie Vyberte si izbu -->
+      <!-- Brief description Select a room -->
       <aside class="summary">
         <img id="sum-photo" src="images/room-standard.jpg" alt="" hidden />
         <div class="summary__body">
@@ -147,7 +147,7 @@
       </aside>
     </form>
 
-    <!-- „Ďakujeme“ – zobrazí sa po úspešnej rezervácii -->
+    <!-- "Thank you" – appears after booking -->
     <section class="booking-done" id="booking-done" hidden>
       <i data-lucide="circle-check"></i>
       <p id="done-text"></p>
@@ -164,7 +164,7 @@
     </section>
   </main>
 
-  <!-- Footer (rovnaká na všetkých stránkach) -->
+  <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
@@ -209,9 +209,9 @@
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
   <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/sk.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
   <script src="js/translations.js"></script>
   <script src="js/common.js"></script>
   <script src="js/booking.js"></script>
